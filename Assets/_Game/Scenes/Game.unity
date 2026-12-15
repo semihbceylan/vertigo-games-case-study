@@ -12224,6 +12224,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1402496068}
   - component: {fileID: 1402496069}
+  - component: {fileID: 1402496073}
+  - component: {fileID: 1402496072}
+  - component: {fileID: 1402496071}
+  - component: {fileID: 1402496070}
   m_Layer: 5
   m_Name: ui_panel_admin_root
   m_TagString: Untagged
@@ -12268,6 +12272,79 @@ MonoBehaviour:
   _trigger: {fileID: 1685648474}
   _close: {fileID: 1778952681}
   _status: {fileID: 1461975184}
+  _commands:
+  - {fileID: 1402496073}
+  - {fileID: 1402496072}
+  - {fileID: 1402496071}
+  - {fileID: 1402496070}
+  _requiredTaps: 4
+  _tapWindow: 1.5
+--- !u!114 &1402496070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402496067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dec95aca807b4ef1a93e417fea30a38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vertigo.WheelOfFortune.Game.AdminSpeedCommand
+  _speed: {fileID: 301284671}
+  _speedLabel: {fileID: 939365720}
+  _timeScales:
+  - 1
+  - 2
+  - 0.5
+  - 0.25
+--- !u!114 &1402496071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402496067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b6dc7ce8505d4482aaeeea4c6ccdea6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vertigo.WheelOfFortune.Game.AdminSpinCommands
+  _slotPrevious: {fileID: 39941188}
+  _slotNext: {fileID: 934760386}
+  _forceSlot: {fileID: 700085577}
+  _forceBomb: {fileID: 1082425574}
+--- !u!114 &1402496072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402496067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d30b0d0c5a546b4b0d61d1a4bf88fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vertigo.WheelOfFortune.Game.AdminCurrencyCommands
+  _addGold: {fileID: 1201881467}
+  _addCash: {fileID: 1193928960}
+  _emptyGold: {fileID: 1400708315}
+  _resetBalances: {fileID: 2074194840}
+  _gold: {fileID: 11400000, guid: 9bcaf9b749a2a4d4794cc60bebcd892e, type: 2}
+  _cash: {fileID: 11400000, guid: 9fc12b49ab35343b29a64d58674f5077, type: 2}
+  _grantAmount: 1000
+--- !u!114 &1402496073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402496067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0198df692500b42349e823ad58f29a34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vertigo.WheelOfFortune.Game.AdminZoneCommands
   _zoneBackLarge: {fileID: 1127055430}
   _zoneBack: {fileID: 316260211}
   _zoneForward: {fileID: 751139374}
@@ -12278,26 +12355,6 @@ MonoBehaviour:
   _largeZoneStep: 5
   _safeRule: {fileID: 11400000, guid: 54ea2bc2558349db9443909e8d754843, type: 2}
   _superRule: {fileID: 11400000, guid: 59a688cb97904e048cb279288fb53e9d, type: 2}
-  _slotPrevious: {fileID: 39941188}
-  _slotNext: {fileID: 934760386}
-  _forceSlot: {fileID: 700085577}
-  _forceBomb: {fileID: 1082425574}
-  _speed: {fileID: 301284671}
-  _speedLabel: {fileID: 939365720}
-  _timeScales:
-  - 1
-  - 2
-  - 0.5
-  - 0.25
-  _addGold: {fileID: 1201881467}
-  _addCash: {fileID: 1193928960}
-  _emptyGold: {fileID: 1400708315}
-  _resetBalances: {fileID: 2074194840}
-  _gold: {fileID: 11400000, guid: 9bcaf9b749a2a4d4794cc60bebcd892e, type: 2}
-  _cash: {fileID: 11400000, guid: 9fc12b49ab35343b29a64d58674f5077, type: 2}
-  _grantAmount: 1000
-  _requiredTaps: 4
-  _tapWindow: 1.5
 --- !u!1 &1403957252
 GameObject:
   m_ObjectHideFlags: 0

@@ -79,8 +79,8 @@ unless a reward opts out (cosmetics).
   their subscriptions with its enable/disable lifecycle. Input routing (`SessionInputController`),
   session presentation (`SessionPresenter`), HUD projection (`SessionHudPresenter`), wheel rendering
   (`WheelVisualPresenter`), wheel transitions (`WheelTransitionController`), reward flights and the
-  showcase (`RewardPresentationController`), the debug panel (`AdminPanel`) and the edit-mode
-  preview (`WheelEditorPreview`) are separate classes.
+  showcase (`RewardPresentationController`), the debug panel (`AdminPanel` and its command
+  groups) and the edit-mode preview (`WheelEditorPreview`) are separate classes.
 - **Interfaces at boundaries.** Presenters talk to views through `ISessionScreenView`,
   `ISessionHudView`, `IWheelView`/`IWheelDisc`, `IWheelSpinPresentation`, `IWheelTransition`,
   `IRewardShowcase`, `IRewardRowTargets`, `IRewardFlight` and `ICurrencyHudView`. Unity references
@@ -137,6 +137,9 @@ next safe, next super), a forced next spin (a chosen slot or the bomb), animatio
 0.25× via `DOTween.timeScale`) and currency tools (grant, set Gold to 0, reset to starting
 balances).
 
+- `AdminPanel` only handles the hidden trigger, the window and the status readout. Each button
+  group is its own component: `AdminZoneCommands`, `AdminSpinCommands`, `AdminSpeedCommand` and
+  `AdminCurrencyCommands`, all deriving from `AdminCommandGroup`.
 - It exists only in the editor and development builds: `AdminPanel` deactivates itself when
   `Debug.isDebugBuild` is false, and the composition root binds it only in debug builds.
 - Commands use the public session and wallet APIs. Zone jumps are accepted only by the Ready state.

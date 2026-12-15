@@ -64,11 +64,13 @@ namespace Vertigo.WheelOfFortune.Tests
             yield return SceneManager.LoadSceneAsync("Game");
             yield return null;
             Component admin = Find("Vertigo.WheelOfFortune.Game.AdminPanel");
+            Component spinCommands = Find("Vertigo.WheelOfFortune.Game.AdminSpinCommands");
+            Component speedCommand = Find("Vertigo.WheelOfFortune.Game.AdminSpeedCommand");
             Component composition = Find("Vertigo.WheelOfFortune.Game.GameCompositionRoot");
             object session = composition.GetType().GetField("_session", FIELDS).GetValue(composition);
             Type sessionType = session.GetType();
 
-            Invoke(admin, "ForceBomb");
+            Invoke(spinCommands, "ForceBomb");
             sessionType.GetMethod("BeginSpin").Invoke(session, null);
             int pending = (int)sessionType.GetProperty("PendingSliceIndex").GetValue(session);
             object wheel = sessionType.GetProperty("CurrentWheel").GetValue(session);
@@ -78,7 +80,7 @@ namespace Vertigo.WheelOfFortune.Tests
             Type dotween = Type.GetType("DG.Tweening.DOTween, DOTween", true);
             FieldInfo timeScale = dotween.GetField("timeScale", BindingFlags.Static | BindingFlags.Public);
             float original = (float)timeScale.GetValue(null);
-            Invoke(admin, "CycleSpeed");
+            Invoke(speedCommand, "CycleSpeed");
             Assert.AreNotEqual(original, (float)timeScale.GetValue(null));
             admin.gameObject.SetActive(false);
             Assert.AreEqual(original, (float)timeScale.GetValue(null), "Disabling the panel must restore animation speed.");
