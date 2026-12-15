@@ -28,7 +28,8 @@ namespace Vertigo.WheelOfFortune.Tests
         {
             return new GameSession(TestZones.CreateRules(),
                 new FakeWheelFactory((zone, kind) => Wheels.WithBomb(2, 0, "loot")),
-                new ScriptedRandom(), currencies: currencies, revivePolicy: new RevivePolicy("gold", 100, 25, TEST_MAX_REVIVES));
+                new ScriptedRandom(),
+                revive: new ReviveService(currencies, new RevivePolicy("gold", 100, 25, TEST_MAX_REVIVES)));
         }
 
         private static void Bomb(GameSession session)

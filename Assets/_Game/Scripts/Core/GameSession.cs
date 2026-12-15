@@ -30,10 +30,7 @@ namespace Vertigo.WheelOfFortune.Core
         private readonly CompletedState _missionComplete;
         private SessionState _state;
         private int _operationVersion;
-        private readonly RewardWallet _recoverableRewards = new RewardWallet();
-        private readonly ICurrencyWallet _currencies;
-        private readonly RevivePolicy _revivePolicy;
-        private int _revivesUsed;
+        private readonly ReviveService _revive;
 
         private sealed class Completion
         {
@@ -62,7 +59,7 @@ namespace Vertigo.WheelOfFortune.Core
         public GameSession(ZoneRules rules, IZoneWheelFactory factory, IRandomSource random,
             int startingZone = ZoneRules.FIRST_ZONE, int finalZone = ZoneRules.ENDLESS_FINAL_ZONE,
             IEventBus events = null, ISessionPresentation presentation = null,
-            ICurrencyWallet currencies = null, RevivePolicy revivePolicy = null, IRandomSource spinRandom = null)
+            ReviveService revive = null, IRandomSource spinRandom = null)
         {
             _rules = rules;
             _factory = factory ?? throw new ArgumentNullException(nameof(factory));
@@ -72,8 +69,7 @@ namespace Vertigo.WheelOfFortune.Core
             _startingZone = Math.Max(ZoneRules.FIRST_ZONE, startingZone);
             _finalZone = Math.Max(ZoneRules.ENDLESS_FINAL_ZONE, finalZone);
             _presentation = presentation;
-            _currencies = currencies;
-            _revivePolicy = revivePolicy;
+            _revive = revive ?? new ReviveService();
             Events = events ?? new EventBus();
             Wallet = new RewardWallet();
             _ready = new ReadyState(this);
@@ -90,7 +86,7 @@ namespace Vertigo.WheelOfFortune.Core
         }
 
         public RewardWallet Wallet { get; }
-        public IReadOnlyDictionary<string, long> RecoverableRewards { get { return _recoverableRewards.Totals; } }
+        public IReadOnlyDictionary<string, long> RecoverableRewards { get { return _revive.ClearedRewards; } }
         public IEventBus Events { get; }
         public int Zone { get; private set; }
         public ZoneWheel CurrentWheel { get; private set; }
@@ -100,8 +96,8 @@ namespace Vertigo.WheelOfFortune.Core
         public bool IsLeaveAllowed { get { return _state.IsLeaveAllowed; } }
         public bool IsRestartAllowed { get { return _state.IsRestartAllowed; } }
         public bool IsReviveAllowed { get { return _state.IsReviveAllowed; } }
-        public int RevivesRemaining { get { return _revivePolicy == null ? 0 : _revivePolicy.MaxRevives - _revivesUsed; } }
-        public long ReviveCost { get { return _revivePolicy == null ? 0 : _revivePolicy.GetCost(Zone); } }
+        public int RevivesRemaining { get { return _revive.RevivesRemaining; } }
+        public long ReviveCost { get { return _revive.GetCost(Zone); } }
         public bool IsCompleted { get { return _state.IsCompleted; } }
         public bool IsZoneTransitioning { get { return _state.IsZoneTransitioning; } }
 
@@ -117,10 +113,9 @@ namespace Vertigo.WheelOfFortune.Core
             _operationVersion++;
             _presentation?.Cancel();
             Zone = _startingZone;
-            _revivesUsed = 0;
+            _revive.ResetRun();
             PendingSliceIndex = NO_PENDING_SLICE;
             Wallet.Clear();
-            _recoverableRewards.Clear();
             BuildWheel();
             _presentation?.Reset();
             ChangeState(_ready);
@@ -306,11 +301,7 @@ namespace Vertigo.WheelOfFortune.Core
                 Session.PendingSliceIndex = sliceIndex;
                 if (Session.CurrentWheel[sliceIndex].IsBomb)
                 {
-                    Session._recoverableRewards.Clear();
-                    foreach (RewardGrant grant in Session.Wallet.Grants)
-                    {
-                        Session._recoverableRewards.Add(grant);
-                    }
+                    Session._revive.RecordClearedRewards(Session.Wallet);
                     Session.Wallet.Clear();
                     // The bomb slot stays pending while lost so the loss presentation can show the hit.
                     Session.ChangeState(Session._lost);
@@ -358,7 +349,7 @@ namespace Vertigo.WheelOfFortune.Core
         {
             public LostState(GameSession session) : base(session) { }
             public override bool IsRestartAllowed { get { return true; } }
-            public override bool IsReviveAllowed { get { return Session._currencies != null && Session._revivePolicy != null && Session.RevivesRemaining > 0; } }
+            public override bool IsReviveAllowed { get { return Session._revive.IsAvailable; } }
 
             public override bool TryRevive()
             {
@@ -368,17 +359,11 @@ namespace Vertigo.WheelOfFortune.Core
                 }
                 // Prepare content before charging so invalid configuration cannot consume currency.
                 ZoneWheel wheel = Session._factory.CreateWheel(Session.Zone, Session.CurrentZoneKind, Session._random);
-                if (!Session._currencies.TrySpend(Session._revivePolicy.CurrencyId, Session.ReviveCost))
+                if (!Session._revive.TryRevive(Session.Zone, Session.Wallet))
                 {
                     return false;
                 }
-                Session._revivesUsed++;
                 Session.CurrentWheel = wheel;
-                foreach (RewardGrant grant in Session._recoverableRewards.Grants)
-                {
-                    Session.Wallet.Add(grant);
-                }
-                Session._recoverableRewards.Clear();
                 Session.PendingSliceIndex = NO_PENDING_SLICE;
                 Session._presentation?.Reset();
                 Session.ChangeState(Session._ready);

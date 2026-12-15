@@ -58,19 +58,21 @@ unless a reward opts out (cosmetics).
 
 | Layer | Responsibility | Main types |
 |---|---|---|
-| Core (no Unity references) | Rules and flow | `GameSession` and its state objects, `ZoneRules`, `ZoneWheelBuilder`, `RewardWallet`, `CurrencyWallet`, `RevivePolicy`, `EventBus` |
+| Core (no Unity references) | Rules and flow | `GameSession` and its state objects, `ZoneRules`, `ZoneWheelBuilder`, `RewardWallet`, `CurrencyWallet`, `RevivePolicy`, `ReviveService`, `EventBus` |
 | Data | Authored content adapted into the core | `GameConfiguration`, `ZoneConfiguration`, `ZoneRuleDefinition`, `WheelDefinition`, `RewardDefinition`, `RewardCategoryDefinition`, `CurrencyDefinition`, animation profiles, `ZoneCatalog`, `WheelTierFactory` |
 | Game | Composition, input and presentation | `GameCompositionRoot`, `SessionInputController`, `SessionPresenter`, `SessionHudPresenter`, `WheelVisualPresenter`, `RewardPresentationController` |
 | UI / Wheel | Views behind interfaces | `GameScreenView`, `FeedbackView`, `ResultsView`, `CurrencyHudView`, `JackpotShowcaseView`, `RewardsListView`, `WheelView`, `WheelSpinner`, `WheelTransitionController` |
 
 - **Unity-independent core.** `Vertigo.WheelOfFortune.Core` is a separate assembly with no Unity
   references: `GameSession`, `ZoneRules`, `ZoneWheelBuilder`, `RewardWallet`, `CurrencyWallet`,
-  `RevivePolicy`, `EventBus` and the `IRandomSource` seam. ScriptableObject data is adapted into it
-  (`ZoneConfiguration.ToRules()`, `WheelTierFactory`), so every rule is tested without a scene.
+  `RevivePolicy`, `ReviveService`, `EventBus` and the `IRandomSource` seam. ScriptableObject data
+  is adapted into it (`ZoneConfiguration.ToRules()`, `WheelTierFactory`), so every rule is tested
+  without a scene.
 - **One state machine.** `GameSession` owns the flow through state objects (Ready, Spinning,
   RewardPresentation, ZoneTransition, Lost, Completed). Each state answers `IsSpinAllowed`,
   `IsLeaveAllowed`, `IsRestartAllowed`, `IsReviveAllowed` and implements only the commands it
-  accepts. There is no phase enum, no `switch` over states and no controller-side flow flags, so adding a state does not touch callers.
+  accepts. The Lost state only drives the flow; `ReviveService` prices the revive, spends the
+  currency and restores the cleared rewards. There is no phase enum, no `switch` over states and no controller-side flow flags, so adding a state does not touch callers.
   Presentation operations complete through versioned, single-use callbacks: a cancelled or stale
   animation can never advance the flow.
 - **Single responsibilities.** `GameCompositionRoot` only builds the session-scoped objects and pairs
