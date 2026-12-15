@@ -157,15 +157,17 @@ balances).
 
 ## Tests
 
-**134 test cases: 108 EditMode + 26 PlayMode**, all passing (Unity Test Runner, Unity 6000.3.23f1).
+**137 test cases: 111 EditMode + 26 PlayMode**, all passing (Unity Test Runner, Unity 6000.3.23f1).
 
 - **EditMode** (`Assets/_Game/Tests/EditMode`): bomb clears the wallet; exit only in safe/super
-  zones while stopped; exactly one bomb on normal wheels and none on safe/super; deterministic bomb
-  slot selection; forced spin outcomes that never touch wheel building; the bomb slot handed to the
-  loss presentation; mission completion versus cashing out; reward-pool progression; state input
-  gating and stale-completion rejection; revive pricing, limits and insufficient funds; currency
-  spending, persistence and starting balances; event bus subscription semantics; zone rule
-  resolution and next-zone lookup; scene and prefab contracts (naming, sliced borders, aspect,
+  zones while stopped; exactly one bomb on normal wheels and none on safe/super; the shipped zone
+  assets themselves (zones 1–60: normal zones have one bomb and no exit, every fifth zone is safe,
+  every thirtieth is super); deterministic bomb slot selection; forced spin outcomes that never
+  touch wheel building; the bomb slot handed to the loss presentation; mission completion versus
+  cashing out; reward-pool progression; state input gating and stale-completion rejection;
+  revive pricing, limits and insufficient funds; currency spending, persistence and starting
+  balances; event bus subscription semantics; zone rule resolution and next-zone lookup;
+  scene and prefab contracts (naming, sliced borders, aspect,
   broken references, Canvas Scaler, TextMeshPro, persistent calls, modal HUD coverage).
 - **PlayMode** (`Assets/_Game/Tests/PlayMode`): repeated enable/disable of buttons, modals and rows;
   cancelled transitions and presentations that never advance the flow; pooled slot reuse across
