@@ -119,14 +119,13 @@ namespace Vertigo.WheelOfFortune.Tests
     public sealed class RewardWalletTests
     {
         [Test]
-        public void AddAccumulatesAmountAndTotals()
+        public void AddAccumulatesTotalsPerReward()
         {
             var wallet = new RewardWallet();
             wallet.Add(new RewardGrant("gold", 100));
             wallet.Add(new RewardGrant("gold", 50));
             wallet.Add(new RewardGrant("cash", 25));
 
-            Assert.AreEqual(175, wallet.AccumulatedAmount);
             Assert.AreEqual(3, wallet.Count);
             Assert.AreEqual(150, wallet.Totals["gold"]);
             Assert.AreEqual(25, wallet.Totals["cash"]);
@@ -139,7 +138,6 @@ namespace Vertigo.WheelOfFortune.Tests
             wallet.Add(new RewardGrant("gold", 100));
             wallet.Clear();
 
-            Assert.AreEqual(0, wallet.AccumulatedAmount);
             Assert.IsTrue(wallet.IsEmpty);
             Assert.AreEqual(0, wallet.Totals.Count);
         }
@@ -276,7 +274,7 @@ namespace Vertigo.WheelOfFortune.Tests
             session.ResolvePendingSpin();
 
             Assert.IsTrue(session.IsSpinAllowed);
-            Assert.AreEqual(10, session.Wallet.AccumulatedAmount);
+            Assert.AreEqual(10, session.Wallet.Totals["gold"]);
             Assert.AreEqual(2, session.Zone);
         }
 
@@ -292,13 +290,12 @@ namespace Vertigo.WheelOfFortune.Tests
 
             session.BeginSpin();
             session.ResolvePendingSpin();
-            Assert.AreEqual(10, session.Wallet.AccumulatedAmount);
+            Assert.AreEqual(10, session.Wallet.Totals["gold"]);
 
             session.BeginSpin();
             session.ResolvePendingSpin();
 
             Assert.IsTrue(session.IsRestartAllowed);
-            Assert.AreEqual(0, session.Wallet.AccumulatedAmount);
             Assert.IsTrue(session.Wallet.IsEmpty);
             Assert.IsEmpty(session.Wallet.Totals);
             Assert.IsFalse(session.IsSpinAllowed);
@@ -324,7 +321,7 @@ namespace Vertigo.WheelOfFortune.Tests
 
             Assert.IsTrue(session.IsSpinAllowed);
             Assert.AreEqual(1, session.Zone);
-            Assert.AreEqual(0, session.Wallet.AccumulatedAmount);
+            Assert.IsTrue(session.Wallet.IsEmpty);
         }
 
         [Test]
@@ -356,7 +353,7 @@ namespace Vertigo.WheelOfFortune.Tests
             session.Leave();
 
             Assert.IsTrue(session.IsCompleted);
-            Assert.AreEqual(40, session.BankedTotal);
+            Assert.AreEqual(40, session.Wallet.Totals["gold"]);
             Assert.IsFalse(session.IsSpinAllowed);
         }
 
@@ -373,8 +370,8 @@ namespace Vertigo.WheelOfFortune.Tests
             Assert.IsFalse(session.CurrentZoneKind.IsBombFree);
             Assert.IsFalse(session.IsLeaveAllowed);
             Assert.Throws<InvalidOperationException>(() => session.Leave());
-            Assert.AreEqual(0, session.BankedTotal);
-            Assert.AreEqual(10, session.Wallet.AccumulatedAmount);
+            Assert.IsFalse(session.IsCompleted);
+            Assert.AreEqual(10, session.Wallet.Totals["gold"]);
         }
 
         [Test]
@@ -438,7 +435,7 @@ namespace Vertigo.WheelOfFortune.Tests
 
             Assert.AreEqual(54, session.Zone);
             Assert.IsTrue(session.IsSpinAllowed);
-            Assert.AreEqual(10, session.Wallet.AccumulatedAmount);
+            Assert.AreEqual(10, session.Wallet.Totals["gold"]);
             Assert.IsTrue(session.IsSpinAllowed);
             Assert.AreEqual(TestZones.Normal, session.CurrentZoneKind);
         }
@@ -492,8 +489,8 @@ namespace Vertigo.WheelOfFortune.Tests
                 1,
                 3);
 
-            long banked = -1;
-            session.Events.Subscribe<RunCompleted>(message => banked = message.BankedTotal);
+            int completions = 0;
+            session.Events.Subscribe<RunCompleted>(message => completions++);
 
             for (int i = 0; i < 2; i++)
             {
@@ -509,9 +506,8 @@ namespace Vertigo.WheelOfFortune.Tests
             session.ResolvePendingSpin();
 
             Assert.IsTrue(session.IsCompleted);
-            Assert.AreEqual(30, session.Wallet.AccumulatedAmount);
-            Assert.AreEqual(30, session.BankedTotal);
-            Assert.AreEqual(30, banked);
+            Assert.AreEqual(30, session.Wallet.Totals["gold"]);
+            Assert.AreEqual(1, completions);
             Assert.IsFalse(session.IsSpinAllowed);
             Assert.IsFalse(session.IsLeaveAllowed);
         }

@@ -5,14 +5,8 @@ namespace Vertigo.WheelOfFortune.Core
     {
     }
 
-    /// <summary>The run ended successfully and its rewards were banked.</summary>
+    /// <summary>The run ended successfully; its per-reward totals in the session wallet are banked.</summary>
     public readonly struct RunCompleted
     {
-        public long BankedTotal { get; }
-
-        public RunCompleted(long bankedTotal)
-        {
-            BankedTotal = bankedTotal;
-        }
     }
 }

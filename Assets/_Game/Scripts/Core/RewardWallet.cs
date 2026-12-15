@@ -18,7 +18,6 @@ namespace Vertigo.WheelOfFortune.Core
         public IReadOnlyDictionary<string, long> Totals { get { return _totals; } }
         public int Count { get { return _grants.Count; } }
         public bool IsEmpty { get { return _grants.Count == 0; } }
-        public long AccumulatedAmount { get; private set; }
 
         public void Add(RewardGrant grant)
         {
@@ -27,20 +26,17 @@ namespace Vertigo.WheelOfFortune.Core
             long current;
             _totals.TryGetValue(grant.RewardId, out current);
             _totals[grant.RewardId] = current + grant.Amount;
-            AccumulatedAmount += grant.Amount;
-
         }
 
         public void Clear()
         {
-            if (_grants.Count == 0 && AccumulatedAmount == 0)
+            if (_grants.Count == 0)
             {
                 return;
             }
 
             _grants.Clear();
             _totals.Clear();
-            AccumulatedAmount = 0;
         }
 
         #endregion

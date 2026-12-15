@@ -66,7 +66,7 @@ namespace Vertigo.WheelOfFortune.Tests
             _presentation.SpinComplete();
             AssertBlocked();
             Assert.AreEqual(5, _session.Zone);
-            Assert.AreEqual(10, _session.Wallet.AccumulatedAmount);
+            Assert.AreEqual(10, _session.Wallet.Totals["gold"]);
             _presentation.RewardComplete();
             AssertBlocked();
             Assert.AreEqual(6, _session.Zone);
@@ -88,7 +88,7 @@ namespace Vertigo.WheelOfFortune.Tests
             _presentation.RewardComplete();
             Assert.IsTrue(_session.IsCompleted);
             Assert.AreEqual(1, _presentation.ResultsCount);
-            Assert.AreEqual(10, _session.BankedTotal);
+            Assert.AreEqual(10, _session.Wallet.Totals["gold"]);
             Assert.IsTrue(_presentation.IsMissionComplete, "Clearing the final zone is a completed mission.");
         }
 
@@ -108,7 +108,7 @@ namespace Vertigo.WheelOfFortune.Tests
             Action callback = _presentation.SpinComplete;
             callback();
             callback();
-            Assert.AreEqual(10, _session.Wallet.AccumulatedAmount);
+            Assert.AreEqual(10, _session.Wallet.Totals["gold"]);
         }
 
         [Test]
@@ -121,7 +121,7 @@ namespace Vertigo.WheelOfFortune.Tests
             stale();
             Assert.IsTrue(_session.Wallet.IsEmpty);
             _presentation.SpinComplete();
-            Assert.AreEqual(10, _session.Wallet.AccumulatedAmount);
+            Assert.AreEqual(10, _session.Wallet.Totals["gold"]);
         }
 
         [Test]

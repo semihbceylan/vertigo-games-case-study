@@ -40,10 +40,10 @@ namespace Vertigo.WheelOfFortune.Tests
             rewards.Add(new RewardGrant("coins", 100));
             rewards.Add(new RewardGrant("gems", 5));
             rewards.Add(new RewardGrant("equipment", 1));
-            events.Publish(new RunCompleted(106));
+            events.Publish(new RunCompleted());
             Assert.AreEqual(100, wallet.GetBalance("gold"));
             Assert.AreEqual(5, wallet.GetBalance("premium"));
-            Assert.AreEqual(106, rewards.AccumulatedAmount);
+            Assert.AreEqual(100, rewards.Totals["coins"]);
         }
 
         [Test]
@@ -58,10 +58,10 @@ namespace Vertigo.WheelOfFortune.Tests
             {
                 settlement.Subscribe();
                 settlement.Subscribe();
-                events.Publish(new RunCompleted(10));
+                events.Publish(new RunCompleted());
                 Assert.AreEqual((i + 1) * 10, wallet.GetBalance("gold"));
                 settlement.Unsubscribe();
-                events.Publish(new RunCompleted(10));
+                events.Publish(new RunCompleted());
                 Assert.AreEqual((i + 1) * 10, wallet.GetBalance("gold"));
             }
         }

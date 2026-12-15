@@ -95,7 +95,6 @@ namespace Vertigo.WheelOfFortune.Core
         public int Zone { get; private set; }
         public ZoneWheel CurrentWheel { get; private set; }
         public int PendingSliceIndex { get; private set; }
-        public long BankedTotal { get; private set; }
         public ZoneKind CurrentZoneKind { get { return _rules.Resolve(Zone); } }
         public bool IsSpinAllowed { get { return _state.IsSpinAllowed; } }
         public bool IsLeaveAllowed { get { return _state.IsLeaveAllowed; } }
@@ -118,7 +117,6 @@ namespace Vertigo.WheelOfFortune.Core
             _operationVersion++;
             _presentation?.Cancel();
             Zone = _startingZone;
-            BankedTotal = 0;
             _revivesUsed = 0;
             PendingSliceIndex = NO_PENDING_SLICE;
             Wallet.Clear();
@@ -421,8 +419,7 @@ namespace Vertigo.WheelOfFortune.Core
 
             public override void Enter()
             {
-                Session.BankedTotal = Session.Wallet.AccumulatedAmount;
-                Session.Events.Publish(new RunCompleted(Session.BankedTotal));
+                Session.Events.Publish(new RunCompleted());
                 Session._presentation?.ShowResults(_isMissionComplete);
             }
         }

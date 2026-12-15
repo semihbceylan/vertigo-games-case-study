@@ -73,7 +73,7 @@ namespace Vertigo.WheelOfFortune.Tests
             Assert.AreEqual(23, session.Wallet.Totals["cash"]);
             Assert.AreEqual(825, wallet.GetBalance("gold"));
             Assert.AreEqual(0, wallet.GetBalance("cash"));
-            Assert.AreEqual(0, session.BankedTotal);
+            Assert.IsFalse(session.IsCompleted);
             Assert.IsTrue(session.IsSpinAllowed);
             Assert.IsFalse(session.TryRevive());
         }
@@ -95,7 +95,7 @@ namespace Vertigo.WheelOfFortune.Tests
             Assert.AreEqual(0, wallet.GetBalance("gold"));
             wallet.Credit("gold", 100);
             Assert.IsTrue(session.TryRevive());
-            Assert.AreEqual(42, session.Wallet.AccumulatedAmount);
+            Assert.AreEqual(42, session.Wallet.Totals["loot"]);
         }
 
         [Test]
@@ -109,7 +109,7 @@ namespace Vertigo.WheelOfFortune.Tests
             {
                 Bomb(session);
                 Assert.IsTrue(session.TryRevive());
-                Assert.AreEqual(42, session.Wallet.AccumulatedAmount);
+                Assert.AreEqual(42, session.Wallet.Totals["loot"]);
                 Assert.AreEqual(1, session.Wallet.Count);
                 Assert.AreEqual(3 - i, session.RevivesRemaining);
             }
