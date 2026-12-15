@@ -18,9 +18,9 @@ namespace Vertigo.WheelOfFortune.Game
     {
         #region Projection
 
-        private readonly RewardCatalogPresenter _catalog;
+        private readonly IRewardCatalog _catalog;
 
-        public WheelVisualPresenter(RewardCatalogPresenter catalog)
+        public WheelVisualPresenter(IRewardCatalog catalog)
         {
             _catalog = catalog;
         }

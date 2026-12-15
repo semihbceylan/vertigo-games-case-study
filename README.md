@@ -86,8 +86,10 @@ unless a reward opts out (cosmetics).
   and `ILeaveButtonView` (all implemented by the HUD's `GameScreenView`), `ILossPanelView`
   (`FeedbackView`), `IResultsPanelView` (`ResultsView`), `IWheelView`/`IWheelDisc`,
   `IWheelSpinPresentation`, `IWheelTransition`, `IRewardShowcase`, `IRewardRowTargets`,
-  `IRewardFlight` and `ICurrencyHudView`. Unity references are serialized fields; nothing is
-  discovered at runtime.
+  `IRewardFlight` and `ICurrencyHudView`. Presenters and input never take `GameSession` or
+  `RewardCatalogPresenter` directly: the input controller uses `ISessionCommands`, presenters read
+  `ISessionSnapshot` and `IReviveOffer`, and reward content comes through `IRewardCatalog` and
+  `IRewardRowBuilder`. Unity references are serialized fields; nothing is discovered at runtime.
 - **Event bus vs. Actions.** `EventBus` is a session-scoped, generic, type-safe bus for cross-system
   notifications with several possible listeners: `SessionChanged` (HUD projection),
   `RunCompleted` (currency settlement) and `CurrencyBalanceChanged` (balance HUD). Commands with one

@@ -12,14 +12,14 @@ namespace Vertigo.WheelOfFortune.Game
     {
         #region Construction
 
-        private readonly GameSession _session;
+        private readonly ISessionCommands _session;
         private readonly IClickSource _spinButton;
         private readonly IClickSource _leaveButton;
         private readonly ILossPanelInput _lossPanel;
         private readonly IResultsInput _results;
         private bool _isBound;
 
-        public SessionInputController(GameSession session, IClickSource spinButton, IClickSource leaveButton,
+        public SessionInputController(ISessionCommands session, IClickSource spinButton, IClickSource leaveButton,
             ILossPanelInput lossPanel, IResultsInput results)
         {
             _session = session ?? throw new ArgumentNullException(nameof(session));

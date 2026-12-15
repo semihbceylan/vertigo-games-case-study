@@ -24,14 +24,16 @@ namespace Vertigo.WheelOfFortune.Game
         private readonly IRewardPresentation _rewards;
         private readonly IWheelTransition _transition;
         private readonly IWheelVisualPresenter _visuals;
-        private readonly RewardCatalogPresenter _catalog;
+        private readonly IRewardCatalog _catalog;
+        private readonly IRewardRowBuilder _rows;
         private readonly IBombImpact _bombImpact;
         private readonly ICurrencyHudView _currencyHud;
         private readonly Vector2 _wheelHome;
         private readonly Action<IWheelDisc> _populateIncoming;
         private readonly Action _finishZoneTransition;
         private readonly Action _openLossPanel;
-        private GameSession _session;
+        private ISessionSnapshot _session;
+        private IReviveOffer _reviveOffer;
         private ISessionHudPresenter _hud;
         private Action _zoneComplete;
         private int _lossZone;
@@ -39,7 +41,7 @@ namespace Vertigo.WheelOfFortune.Game
         public SessionPresenter(ZoneCatalog zones, IWheelView wheel, IWheelSpinPresentation spinner,
             IZoneTransitionView zoneTransition, ILossPanelView lossPanel, IResultsPanelView results,
             IRewardPresentation rewards, IWheelTransition transition,
-            IWheelVisualPresenter visuals, RewardCatalogPresenter catalog, IBombImpact bombImpact,
+            IWheelVisualPresenter visuals, IRewardCatalog catalog, IRewardRowBuilder rows, IBombImpact bombImpact,
             ICurrencyHudView currencyHud)
         {
             _zones = zones;
@@ -52,6 +54,7 @@ namespace Vertigo.WheelOfFortune.Game
             _transition = transition;
             _visuals = visuals;
             _catalog = catalog;
+            _rows = rows;
             _bombImpact = bombImpact;
             _currencyHud = currencyHud;
             _wheelHome = wheel.Disc.Rect.anchoredPosition;
@@ -61,13 +64,14 @@ namespace Vertigo.WheelOfFortune.Game
             _openLossPanel = OpenLossPanel;
         }
 
-        public void Bind(GameSession session, ISessionHudPresenter hud)
+        public void Bind(ISessionSnapshot session, IReviveOffer reviveOffer, ISessionHudPresenter hud)
         {
             if (_session != null)
             {
                 throw new InvalidOperationException("Session presenter is already bound.");
             }
             _session = session ?? throw new ArgumentNullException(nameof(session));
+            _reviveOffer = reviveOffer ?? throw new ArgumentNullException(nameof(reviveOffer));
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
         }
 
@@ -98,14 +102,14 @@ namespace Vertigo.WheelOfFortune.Game
             _bombImpact.Cancel();
             _currencyHud.SetDeathScreenVisible(false);
             _lossPanel.HideImmediate();
-            _results.Show(_catalog.BuildRows(_session.Wallet), isMissionComplete);
+            _results.Show(_rows.BuildRows(_session.RunRewards), isMissionComplete);
         }
 
         private void OpenLossPanel()
         {
             _lossPanel.ShowLoss(_zones.GetWheelForZone(_lossZone).BombSprite);
-            _lossPanel.SetReviveOffer(_session.ReviveCost, _session.RevivesRemaining);
-            _lossPanel.SetRecoverableRewards(_catalog.BuildRowsFromTotals(_session.RecoverableRewards));
+            _lossPanel.SetReviveOffer(_reviveOffer.ReviveCost, _reviveOffer.RevivesRemaining);
+            _lossPanel.SetRecoverableRewards(_rows.BuildRows(_reviveOffer.RecoverableRewards));
             _currencyHud.SetDeathScreenVisible(true);
         }
 

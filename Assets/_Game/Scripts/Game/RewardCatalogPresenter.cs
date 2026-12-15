@@ -6,8 +6,20 @@ using Vertigo.WheelOfFortune.UI;
 
 namespace Vertigo.WheelOfFortune.Game
 {
+    /// <summary>Authored reward content by ID.</summary>
+    public interface IRewardCatalog
+    {
+        RewardDefinition ResolveRequired(string rewardId);
+    }
+
+    /// <summary>Sorted display rows from per-reward totals.</summary>
+    public interface IRewardRowBuilder
+    {
+        IReadOnlyList<RewardRowData> BuildRows(IReadOnlyDictionary<string, long> totals);
+    }
+
     /// <summary>Session-local content lookup and reusable reward-row projection, not a flow owner.</summary>
-    public sealed class RewardCatalogPresenter : IRewardCurrencyResolver
+    public sealed class RewardCatalogPresenter : IRewardCurrencyResolver, IRewardCatalog, IRewardRowBuilder
     {
         #region Catalogue
 
@@ -55,12 +67,7 @@ namespace Vertigo.WheelOfFortune.Game
 
         #region Row Projection
 
-        public List<RewardRowData> BuildRows(RewardWallet wallet)
-        {
-            return BuildRowsFromTotals(wallet.Totals);
-        }
-
-        public List<RewardRowData> BuildRowsFromTotals(IReadOnlyDictionary<string, long> totals)
+        public IReadOnlyList<RewardRowData> BuildRows(IReadOnlyDictionary<string, long> totals)
         {
             _rows.Clear();
             foreach (KeyValuePair<string, long> pair in totals)

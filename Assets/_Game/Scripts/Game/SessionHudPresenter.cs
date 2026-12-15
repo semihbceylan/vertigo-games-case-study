@@ -18,26 +18,28 @@ namespace Vertigo.WheelOfFortune.Game
     {
         #region Construction
 
-        private readonly GameSession _session;
+        private readonly ISessionSnapshot _session;
+        private readonly IEventBus _events;
         private readonly ZoneCatalog _zones;
         private readonly IZoneView _zoneView;
         private readonly IRunRewardsView _rewardsView;
         private readonly ILeaveButtonView _leaveButton;
         private readonly IButtonInteractability _spinButton;
-        private readonly RewardCatalogPresenter _catalog;
+        private readonly IRewardRowBuilder _rows;
         private bool _isSubscribed;
 
-        public SessionHudPresenter(GameSession session, ZoneCatalog zones, IZoneView zoneView,
-            IRunRewardsView rewardsView, ILeaveButtonView leaveButton, IButtonInteractability spinButton,
-            RewardCatalogPresenter catalog)
+        public SessionHudPresenter(ISessionSnapshot session, IEventBus events, ZoneCatalog zones,
+            IZoneView zoneView, IRunRewardsView rewardsView, ILeaveButtonView leaveButton,
+            IButtonInteractability spinButton, IRewardRowBuilder rows)
         {
             _session = session;
+            _events = events;
             _zones = zones;
             _zoneView = zoneView;
             _rewardsView = rewardsView;
             _leaveButton = leaveButton;
             _spinButton = spinButton;
-            _catalog = catalog;
+            _rows = rows;
         }
 
         #endregion
@@ -51,7 +53,7 @@ namespace Vertigo.WheelOfFortune.Game
             {
                 return;
             }
-            _session.Events.Subscribe<SessionChanged>(OnSessionChanged);
+            _events.Subscribe<SessionChanged>(OnSessionChanged);
             _isSubscribed = true;
         }
 
@@ -61,7 +63,7 @@ namespace Vertigo.WheelOfFortune.Game
             {
                 return;
             }
-            _session.Events.Unsubscribe<SessionChanged>(OnSessionChanged);
+            _events.Unsubscribe<SessionChanged>(OnSessionChanged);
             _isSubscribed = false;
         }
 
@@ -92,7 +94,7 @@ namespace Vertigo.WheelOfFortune.Game
 
         public void RefreshRewards()
         {
-            _rewardsView.SetRewards(_catalog.BuildRows(_session.Wallet));
+            _rewardsView.SetRewards(_rows.BuildRows(_session.RunRewards));
         }
 
         #endregion

@@ -8,7 +8,7 @@ namespace Vertigo.WheelOfFortune.Core
     /// views report operation completion rather than maintaining a second set of flow flags.
     /// A null presentation supports manually resolved spins in headless tests.
     /// </summary>
-    public sealed class GameSession
+    public sealed class GameSession : ISessionCommands, ISessionSnapshot, IReviveOffer
     {
         #region Configuration and State
 
@@ -86,6 +86,7 @@ namespace Vertigo.WheelOfFortune.Core
         }
 
         public RewardWallet Wallet { get; }
+        public IReadOnlyDictionary<string, long> RunRewards { get { return Wallet.Totals; } }
         public IReadOnlyDictionary<string, long> RecoverableRewards { get { return _revive.ClearedRewards; } }
         public IEventBus Events { get; }
         public int Zone { get; private set; }

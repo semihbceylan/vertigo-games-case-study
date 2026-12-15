@@ -64,13 +64,14 @@ namespace Vertigo.WheelOfFortune.Game
             _lossPanel.SetReviveCurrency(_configuration.ReviveCurrency);
 
             _presentation = new SessionPresenter(zones, _wheelView, _wheelSpinner, _screen, _lossPanel, _results,
-                _rewardPresentation, _wheelTransitionController, new WheelVisualPresenter(catalog), catalog,
+                _rewardPresentation, _wheelTransitionController, new WheelVisualPresenter(catalog), catalog, catalog,
                 _bombImpact, _currencyHud);
             _session = new GameSession(zones.Rules, new WheelTierFactory(_configuration.Zones), random,
                 zones.StartingZone, zones.FinalZone, events, _presentation,
                 new ReviveService(currencyWallet, _configuration.CreateRevivePolicy()), spinRandom);
-            _hudPresenter = new SessionHudPresenter(_session, zones, _screen, _screen, _screen, _spinButton, catalog);
-            _presentation.Bind(_session, _hudPresenter);
+            _hudPresenter = new SessionHudPresenter(_session, events, zones, _screen, _screen, _screen, _spinButton,
+                catalog);
+            _presentation.Bind(_session, _session, _hudPresenter);
             _currencySettlement = new RunCurrencySettlement(events, _session.Wallet, currencyWallet, catalog);
             _input = new SessionInputController(_session, _spinButton, _leaveButton, _lossPanel, _results);
             if (spinRandom != null)
