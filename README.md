@@ -81,10 +81,13 @@ unless a reward opts out (cosmetics).
   (`WheelVisualPresenter`), wheel transitions (`WheelTransitionController`), reward flights and the
   showcase (`RewardPresentationController`), the debug panel (`AdminPanel` and its command
   groups) and the edit-mode preview (`WheelEditorPreview`) are separate classes.
-- **Interfaces at boundaries.** Presenters talk to views through `ISessionScreenView`,
-  `ISessionHudView`, `IWheelView`/`IWheelDisc`, `IWheelSpinPresentation`, `IWheelTransition`,
-  `IRewardShowcase`, `IRewardRowTargets`, `IRewardFlight` and `ICurrencyHudView`. Unity references
-  are serialized fields; nothing is discovered at runtime.
+- **Interfaces at boundaries.** Presenters talk to views through small role interfaces, each
+  holding only what one presenter needs: `IZoneView`, `IZoneTransitionView`, `IRunRewardsView`
+  and `ILeaveButtonView` (all implemented by the HUD's `GameScreenView`), `ILossPanelView`
+  (`FeedbackView`), `IResultsPanelView` (`ResultsView`), `IWheelView`/`IWheelDisc`,
+  `IWheelSpinPresentation`, `IWheelTransition`, `IRewardShowcase`, `IRewardRowTargets`,
+  `IRewardFlight` and `ICurrencyHudView`. Unity references are serialized fields; nothing is
+  discovered at runtime.
 - **Event bus vs. Actions.** `EventBus` is a session-scoped, generic, type-safe bus for cross-system
   notifications with several possible listeners: `SessionChanged` (HUD projection),
   `RunCompleted` (currency settlement) and `CurrencyBalanceChanged` (balance HUD). Commands with one

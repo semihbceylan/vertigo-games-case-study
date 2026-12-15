@@ -14,7 +14,7 @@ namespace Vertigo.WheelOfFortune.UI
     /// final zone shows celebratory copy; cashing out early shows the plain summary.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class ResultsView : MonoBehaviour, IResultsInput
+    public sealed class ResultsView : MonoBehaviour, IResultsInput, IResultsPanelView
     {
         #region Configuration and Runtime
 

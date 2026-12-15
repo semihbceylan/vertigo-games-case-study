@@ -13,7 +13,7 @@ namespace Vertigo.WheelOfFortune.UI
     /// A dim overlay leaves rounded spotlights over the death card and the reward preview.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class FeedbackView : MonoBehaviour, ILossPanelInput
+    public sealed class FeedbackView : MonoBehaviour, ILossPanelInput, ILossPanelView
     {
         #region Configuration and Runtime
 

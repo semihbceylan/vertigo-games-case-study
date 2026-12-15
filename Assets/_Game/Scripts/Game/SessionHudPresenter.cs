@@ -20,17 +20,22 @@ namespace Vertigo.WheelOfFortune.Game
 
         private readonly GameSession _session;
         private readonly ZoneCatalog _zones;
-        private readonly ISessionHudView _screen;
+        private readonly IZoneView _zoneView;
+        private readonly IRunRewardsView _rewardsView;
+        private readonly ILeaveButtonView _leaveButton;
         private readonly IButtonInteractability _spinButton;
         private readonly RewardCatalogPresenter _catalog;
         private bool _isSubscribed;
 
-        public SessionHudPresenter(GameSession session, ZoneCatalog zones, ISessionHudView screen,
-            IButtonInteractability spinButton, RewardCatalogPresenter catalog)
+        public SessionHudPresenter(GameSession session, ZoneCatalog zones, IZoneView zoneView,
+            IRunRewardsView rewardsView, ILeaveButtonView leaveButton, IButtonInteractability spinButton,
+            RewardCatalogPresenter catalog)
         {
             _session = session;
             _zones = zones;
-            _screen = screen;
+            _zoneView = zoneView;
+            _rewardsView = rewardsView;
+            _leaveButton = leaveButton;
             _spinButton = spinButton;
             _catalog = catalog;
         }
@@ -73,21 +78,21 @@ namespace Vertigo.WheelOfFortune.Game
         {
             if (_session.IsZoneTransitioning)
             {
-                _screen.SetZoneMaps(_session.Zone, _zones);
+                _zoneView.SetZoneMaps(_session.Zone, _zones);
             }
             else
             {
-                _screen.SetZone(_session.Zone, _zones);
+                _zoneView.SetZone(_session.Zone, _zones);
             }
-            _screen.SetLeaveAvailable(_session.IsLeaveAllowed);
+            _leaveButton.SetLeaveAvailable(_session.IsLeaveAllowed);
             _spinButton.IsInteractable = _session.IsSpinAllowed;
-            _screen.SetLeaveVisible(!_session.IsRestartAllowed);
+            _leaveButton.SetLeaveVisible(!_session.IsRestartAllowed);
             RefreshRewards();
         }
 
         public void RefreshRewards()
         {
-            _screen.SetRewards(_catalog.BuildRows(_session.Wallet));
+            _rewardsView.SetRewards(_catalog.BuildRows(_session.Wallet));
         }
 
         #endregion

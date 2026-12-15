@@ -18,7 +18,9 @@ namespace Vertigo.WheelOfFortune.Game
         private readonly ZoneCatalog _zones;
         private readonly IWheelView _wheel;
         private readonly IWheelSpinPresentation _spinner;
-        private readonly ISessionScreenView _screen;
+        private readonly IZoneTransitionView _zoneTransition;
+        private readonly ILossPanelView _lossPanel;
+        private readonly IResultsPanelView _results;
         private readonly IRewardPresentation _rewards;
         private readonly IWheelTransition _transition;
         private readonly IWheelVisualPresenter _visuals;
@@ -35,14 +37,17 @@ namespace Vertigo.WheelOfFortune.Game
         private int _lossZone;
 
         public SessionPresenter(ZoneCatalog zones, IWheelView wheel, IWheelSpinPresentation spinner,
-            ISessionScreenView screen, IRewardPresentation rewards, IWheelTransition transition,
+            IZoneTransitionView zoneTransition, ILossPanelView lossPanel, IResultsPanelView results,
+            IRewardPresentation rewards, IWheelTransition transition,
             IWheelVisualPresenter visuals, RewardCatalogPresenter catalog, IBombImpact bombImpact,
             ICurrencyHudView currencyHud)
         {
             _zones = zones;
             _wheel = wheel;
             _spinner = spinner;
-            _screen = screen;
+            _zoneTransition = zoneTransition;
+            _lossPanel = lossPanel;
+            _results = results;
             _rewards = rewards;
             _transition = transition;
             _visuals = visuals;
@@ -92,29 +97,31 @@ namespace Vertigo.WheelOfFortune.Game
         {
             _bombImpact.Cancel();
             _currencyHud.SetDeathScreenVisible(false);
-            _screen.ShowResults(_catalog.BuildRows(_session.Wallet), isMissionComplete);
+            _lossPanel.HideImmediate();
+            _results.Show(_catalog.BuildRows(_session.Wallet), isMissionComplete);
         }
 
         private void OpenLossPanel()
         {
-            _screen.ShowBomb(_zones.GetWheelForZone(_lossZone).BombSprite);
-            _screen.SetReviveOffer(_session.ReviveCost, _session.RevivesRemaining,
-                _catalog.BuildRowsFromTotals(_session.RecoverableRewards));
+            _lossPanel.ShowLoss(_zones.GetWheelForZone(_lossZone).BombSprite);
+            _lossPanel.SetReviveOffer(_session.ReviveCost, _session.RevivesRemaining);
+            _lossPanel.SetRecoverableRewards(_catalog.BuildRowsFromTotals(_session.RecoverableRewards));
             _currencyHud.SetDeathScreenVisible(true);
         }
 
         public void PlayZoneTransition(Action onComplete)
         {
             _zoneComplete = onComplete;
-            _screen.HideFeedback();
-            _transition.Play(_populateIncoming, _screen.PlayZoneTransition(_session.Zone, _zones), _finishZoneTransition);
+            _lossPanel.Hide();
+            _transition.Play(_populateIncoming, _zoneTransition.PlayZoneTransition(_session.Zone, _zones), _finishZoneTransition);
         }
 
         public void Reset()
         {
             Cancel();
             ApplyZoneWheel();
-            _screen.ResetPanels();
+            _lossPanel.HideImmediate();
+            _results.Hide();
         }
 
         /// <summary>Stops every presentation and drops pending callbacks without advancing the session.</summary>
@@ -126,7 +133,6 @@ namespace Vertigo.WheelOfFortune.Game
             _transition.Cancel();
             _bombImpact.Cancel();
             _currencyHud.SetDeathScreenVisible(false);
-            _screen.HideJackpot();
         }
 
         #endregion

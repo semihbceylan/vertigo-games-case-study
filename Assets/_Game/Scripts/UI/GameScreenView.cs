@@ -6,11 +6,11 @@ using Vertigo.WheelOfFortune.Data;
 namespace Vertigo.WheelOfFortune.UI
 {
     /// <summary>
-    /// Session-facing facade over the HUD widgets. Child references are serialized and only
-    /// auto-filled by name inside OnValidate.
+    /// HUD facade: zone strip and maps, run rewards and the leave button. Child references are
+    /// serialized and only auto-filled by name inside OnValidate.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class GameScreenView : MonoBehaviour, ISessionScreenView
+    public sealed class GameScreenView : MonoBehaviour, IZoneView, IZoneTransitionView, IRunRewardsView, ILeaveButtonView
     {
         #region Serialized References
 
@@ -18,9 +18,6 @@ namespace Vertigo.WheelOfFortune.UI
         [SerializeField] private ZoneMapsView _zoneMaps;
         [SerializeField] private RewardsListView _rewardsList;
         [SerializeField] private UIButton _leaveButton;
-        [SerializeField] private FeedbackView _feedback;
-        [SerializeField] private ResultsView _results;
-        [SerializeField] private JackpotShowcaseView _showcase;
 
         #endregion
 
@@ -61,43 +58,6 @@ namespace Vertigo.WheelOfFortune.UI
 
         #endregion
 
-        #region Panels
-
-        public void ShowBomb(Sprite bombIcon)
-        {
-            _feedback.ShowLoss(bombIcon);
-        }
-
-        public void SetReviveOffer(long cost, int remaining, IReadOnlyList<RewardRowData> rows)
-        {
-            _feedback.SetReviveOffer(cost, remaining);
-            _feedback.SetRecoverableRewards(rows);
-        }
-
-        public void ShowResults(IReadOnlyList<RewardRowData> rows, bool isMissionComplete)
-        {
-            _feedback.HideImmediate();
-            _results.Show(rows, isMissionComplete);
-        }
-
-        public void HideJackpot()
-        {
-            _showcase.HideImmediate();
-        }
-
-        public void HideFeedback()
-        {
-            _feedback.Hide();
-        }
-
-        public void ResetPanels()
-        {
-            _feedback.HideImmediate();
-            _results.Hide();
-        }
-
-        #endregion
-
 #if UNITY_EDITOR
         #region Editor Wiring
 
@@ -108,12 +68,9 @@ namespace Vertigo.WheelOfFortune.UI
                 if (!_zoneBar && child.name == "ui_panel_zone_progress_bar") _zoneBar = child.GetComponent<ZoneProgressBar>();
                 if (!_zoneMaps && child.name == "ui_panel_game_zone_maps") _zoneMaps = child.GetComponent<ZoneMapsView>();
                 if (!_rewardsList && child.name == "ui_list_rewards") _rewardsList = child.GetComponent<RewardsListView>();
-                if (!_feedback && child.name == "ui_panel_feedback_overlay") _feedback = child.GetComponent<FeedbackView>();
-                if (!_results && child.name == "ui_panel_results_screen") _results = child.GetComponent<ResultsView>();
-                if (!_showcase && child.name == "ui_panel_jackpot_showcase") _showcase = child.GetComponent<JackpotShowcaseView>();
                 if (!_leaveButton && child.name == "ui_button_leave") _leaveButton = child.GetComponent<UIButton>();
             }
-            if (!_zoneBar || !_zoneMaps || !_rewardsList || !_feedback || !_results || !_showcase || !_leaveButton)
+            if (!_zoneBar || !_zoneMaps || !_rewardsList || !_leaveButton)
             {
                 Debug.LogError("GameScreenView has missing serialized widget references.", this);
             }

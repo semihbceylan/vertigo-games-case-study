@@ -38,26 +38,45 @@ namespace Vertigo.WheelOfFortune.UI
 
     #region Session Projection
 
-    /// <summary>HUD commands used by session projection, without exposing child components.</summary>
-    public interface ISessionHudView
+    /// <summary>Zone strip and side zone maps.</summary>
+    public interface IZoneView
     {
         void SetZone(int zone, ZoneCatalog zones);
         void SetZoneMaps(int zone, ZoneCatalog zones);
+    }
+
+    /// <summary>Zone strip animation between zones.</summary>
+    public interface IZoneTransitionView
+    {
+        Sequence PlayZoneTransition(int zone, ZoneCatalog zones);
+    }
+
+    /// <summary>Rewards collected in the current run.</summary>
+    public interface IRunRewardsView
+    {
         void SetRewards(IReadOnlyList<RewardRowData> rows);
+    }
+
+    public interface ILeaveButtonView
+    {
         void SetLeaveAvailable(bool isAvailable);
         void SetLeaveVisible(bool isVisible);
     }
 
-    /// <summary>Presentation commands; the view owns its serialized widget references.</summary>
-    public interface ISessionScreenView : ISessionHudView
+    /// <summary>Loss panel: the bomb, the revive offer and the rewards a revive restores.</summary>
+    public interface ILossPanelView
     {
-        void ShowBomb(Sprite bombIcon);
-        void SetReviveOffer(long cost, int remaining, IReadOnlyList<RewardRowData> rows);
-        void ShowResults(IReadOnlyList<RewardRowData> rows, bool isMissionComplete);
-        Sequence PlayZoneTransition(int zone, ZoneCatalog zones);
-        void HideFeedback();
-        void ResetPanels();
-        void HideJackpot();
+        void ShowLoss(Sprite bombIcon);
+        void SetReviveOffer(long cost, int remaining);
+        void SetRecoverableRewards(IReadOnlyList<RewardRowData> rows);
+        void Hide();
+        void HideImmediate();
+    }
+
+    public interface IResultsPanelView
+    {
+        void Show(IReadOnlyList<RewardRowData> rows, bool isMissionComplete);
+        void Hide();
     }
 
     /// <summary>Persistent balance HUD shown with the loss panel.</summary>

@@ -17487,9 +17487,6 @@ MonoBehaviour:
   _zoneMaps: {fileID: 1631464312}
   _rewardsList: {fileID: 1643441867}
   _leaveButton: {fileID: 641241523}
-  _feedback: {fileID: 1029679691}
-  _results: {fileID: 688772761}
-  _showcase: {fileID: 1644529501}
 --- !u!114 &1799305254
 MonoBehaviour:
   m_ObjectHideFlags: 0
