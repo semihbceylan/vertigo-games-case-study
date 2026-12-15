@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   assetVersion: 2
   m_TextWrappingMode: 1
+  m_enableWordWrapping: 1
   m_enableKerning: 1
   m_ActiveFontFeatures: 00000000
   m_enableExtraPadding: 0

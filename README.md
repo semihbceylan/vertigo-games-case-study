@@ -167,7 +167,7 @@ balances).
 
 ## Tests
 
-**137 test cases: 111 EditMode + 26 PlayMode**, all passing (Unity Test Runner, Unity 6000.3.23f1).
+**137 test cases: 111 EditMode + 26 PlayMode**, all passing (Unity Test Runner, Unity 2021.3.45f2).
 
 - **EditMode** (`Assets/_Game/Tests/EditMode`): bomb clears the wallet; exit only in safe/super
   zones while stopped; exactly one bomb on normal wheels and none on safe/super; the shipped zone
@@ -189,7 +189,7 @@ Run them from Window > General > Test Runner.
 
 ## Tech
 
-- **Unity 6000.3.23f1**, URP 2D, Input System, TextMeshPro, Sprite Atlas
+- **Unity 2021.3.45f2 LTS**, URP 2D 12.1, Input System 1.7, TextMeshPro 3.0, Sprite Atlas
 - **DOTween** (vendored under `Assets/Plugins/Demigiant`)
 - `com.coplaydev.unity-mcp` is an editor-only development tool pinned to a fixed commit; the game
   does not depend on it.
@@ -214,7 +214,7 @@ Assets/_Game/
 ## Build
 
 - Platform: **Android** (Min SDK 25, ARM64, IL2CPP)
-- Build from File > Build Profiles > Android > Build; `Game.unity` is the only scene in the build.
+- Build from File > Build Settings > Android > Build; `Game.unity` is the only scene in the build.
 
 ## Author
 

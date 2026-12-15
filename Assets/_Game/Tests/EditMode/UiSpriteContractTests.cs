@@ -1,5 +1,4 @@
 using NUnit.Framework;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,14 +12,14 @@ namespace Vertigo.WheelOfFortune.Tests
         [Test]
         public void SceneHierarchyUsesTypeTokensAndCorrectedValueNames()
         {
-            var scene = EditorSceneManager.OpenPreviewScene(GAME_SCENE);
+            var scene = EditorTestScenes.Open(GAME_SCENE);
             try
             {
                 foreach (GameObject root in scene.GetRootGameObjects()) ValidateHierarchy(root);
             }
             finally
             {
-                EditorSceneManager.ClosePreviewScene(scene);
+                EditorTestScenes.Close(scene);
             }
         }
 
@@ -52,7 +51,7 @@ namespace Vertigo.WheelOfFortune.Tests
         [Test]
         public void SceneHasNoBrokenReferencesAndPreservesCanvasContract()
         {
-            var scene = EditorSceneManager.OpenPreviewScene(GAME_SCENE);
+            var scene = EditorTestScenes.Open(GAME_SCENE);
             int scalers = 0;
             try
             {
@@ -75,7 +74,7 @@ namespace Vertigo.WheelOfFortune.Tests
             }
             finally
             {
-                EditorSceneManager.ClosePreviewScene(scene);
+                EditorTestScenes.Close(scene);
             }
         }
 
@@ -127,7 +126,7 @@ namespace Vertigo.WheelOfFortune.Tests
         [Test]
         public void ModalViewsReferenceEveryHudSection()
         {
-            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Game/Scenes/Game.unity");
+            var scene = EditorTestScenes.Open("Assets/_Game/Scenes/Game.unity");
             int count = 0;
             try
             {
@@ -157,14 +156,14 @@ namespace Vertigo.WheelOfFortune.Tests
             }
             finally
             {
-                EditorSceneManager.ClosePreviewScene(scene);
+                EditorTestScenes.Close(scene);
             }
         }
 
         [Test]
         public void SlicedSceneImagesHaveNonzeroBordersWithinSpriteDimensions()
         {
-            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Game/Scenes/Game.unity");
+            var scene = EditorTestScenes.Open("Assets/_Game/Scenes/Game.unity");
             int count = 0;
             try
             {
@@ -185,14 +184,14 @@ namespace Vertigo.WheelOfFortune.Tests
             }
             finally
             {
-                EditorSceneManager.ClosePreviewScene(scene);
+                EditorTestScenes.Close(scene);
             }
         }
 
         [Test]
         public void AuthoredSimpleSceneImagesPreserveAspectRatio()
         {
-            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Game/Scenes/Game.unity");
+            var scene = EditorTestScenes.Open("Assets/_Game/Scenes/Game.unity");
             try
             {
                 foreach (GameObject root in scene.GetRootGameObjects())
@@ -208,7 +207,7 @@ namespace Vertigo.WheelOfFortune.Tests
             }
             finally
             {
-                EditorSceneManager.ClosePreviewScene(scene);
+                EditorTestScenes.Close(scene);
             }
         }
     }

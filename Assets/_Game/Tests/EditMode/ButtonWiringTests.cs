@@ -1,7 +1,6 @@
 using System;
 using NUnit.Framework;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Vertigo.WheelOfFortune.Tests
@@ -11,7 +10,7 @@ namespace Vertigo.WheelOfFortune.Tests
         [Test]
         public void SceneButtonsHaveSerializedTargetsAndNoPersistentCalls()
         {
-            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Game/Scenes/Game.unity");
+            var scene = EditorTestScenes.Open("Assets/_Game/Scenes/Game.unity");
             try
             {
                 Type type = Type.GetType("Vertigo.WheelOfFortune.UI.UIButton, Assembly-CSharp", true);
@@ -30,7 +29,7 @@ namespace Vertigo.WheelOfFortune.Tests
             }
             finally
             {
-                EditorSceneManager.ClosePreviewScene(scene);
+                EditorTestScenes.Close(scene);
             }
         }
     }

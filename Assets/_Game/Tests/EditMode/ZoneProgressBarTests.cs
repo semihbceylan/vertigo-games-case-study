@@ -2,7 +2,6 @@ using System;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -13,7 +12,7 @@ namespace Vertigo.WheelOfFortune.Tests
         [Test]
         public void GameSceneHasCompleteZoneNodeReferences()
         {
-            var scene = EditorSceneManager.OpenPreviewScene("Assets/_Game/Scenes/Game.unity");
+            var scene = EditorTestScenes.Open("Assets/_Game/Scenes/Game.unity");
             try
             {
                 Type type = Type.GetType("Vertigo.WheelOfFortune.UI.ZoneProgressBar, Assembly-CSharp", true);
@@ -39,7 +38,7 @@ namespace Vertigo.WheelOfFortune.Tests
             }
             finally
             {
-                EditorSceneManager.ClosePreviewScene(scene);
+                EditorTestScenes.Close(scene);
             }
         }
 
