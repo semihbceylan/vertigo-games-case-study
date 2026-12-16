@@ -10,7 +10,8 @@ Download: [v1.2.0 release](https://github.com/semihbceylan/vertigo-games-case-st
 (`WheelOfFortune.apk`).
 
 Gameplay video: [WheelOfFortune-v1.2.0-gameplay.mp4](https://github.com/semihbceylan/vertigo-games-case-study/releases/download/v1.2.0/WheelOfFortune-v1.2.0-gameplay.mp4),
-recorded from that APK. The in-game version label (`v1.2.0`, bottom centre) is visible throughout.
+recorded from that APK up to super zone 30. The last chapter (zone 60, marked DEV BUILD) comes from a development
+build whose admin panel jumped there off camera. The in-game version label (`v1.2.0`, bottom centre) is visible throughout.
 
 ## Screenshots
 
