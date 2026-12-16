@@ -6,7 +6,11 @@ At every zone the player **spins a wheel**. Each normal wheel holds several rewa
 **bomb**. Spin to grow your loot, or leave from a safe or super zone and bank it before a bomb wipes it out.
 Deeper zones offer better rewards, not just bigger numbers.
 
-Gameplay video: https://youtu.be/cMBnZDup3nQ
+Download: [v1.2.0 release](https://github.com/semihbceylan/vertigo-games-case-study/releases/tag/v1.2.0)
+(`WheelOfFortune.apk`).
+
+Gameplay video: [WheelOfFortune-v1.2.0-gameplay.mp4](https://github.com/semihbceylan/vertigo-games-case-study/releases/download/v1.2.0/WheelOfFortune-v1.2.0-gameplay.mp4),
+recorded from that APK. The in-game version label (`v1.2.0`, bottom centre) is visible throughout.
 
 ## Screenshots
 
@@ -164,10 +168,12 @@ balances).
 - Names go from general to specific with a type token (`ui_image_rewards_background`); `_value`
   marks exactly the elements that change at runtime.
 - Reward rows, result tiles, wheel slots and flying icons are pooled instances of authored prefabs.
+- The build version from Player Settings is shown bottom centre, drawn over the HUD and the popups,
+  so screenshots and recordings identify the build they came from.
 
 ## Tests
 
-**137 test cases: 111 EditMode + 26 PlayMode**, all passing (Unity Test Runner, Unity 2021.3.45f2).
+**138 test cases: 111 EditMode + 27 PlayMode**, all passing (Unity Test Runner, Unity 2021.3.45f2).
 
 - **EditMode** (`Assets/_Game/Tests/EditMode`): bomb clears the wallet; exit only in safe/super
   zones while stopped; exactly one bomb on normal wheels and none on safe/super; the shipped zone
@@ -183,7 +189,8 @@ balances).
   cancelled transitions and presentations that never advance the flow; pooled slot reuse across
   zones; vignette resource release; loss and top-up panels; results copy per outcome; single-use
   reward completion; bomb impact hand-off and cancellation; admin tap gesture, forced bomb spin and
-  speed reset; pointer flick reset on disable; count-up rolling and settling.
+  speed reset; pointer flick reset on disable; count-up rolling and settling; the version label
+  showing the build version.
 
 Run them from Window > General > Test Runner.
 
