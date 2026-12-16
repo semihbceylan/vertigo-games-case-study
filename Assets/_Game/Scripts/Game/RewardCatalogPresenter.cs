@@ -18,7 +18,7 @@ namespace Vertigo.WheelOfFortune.Game
         IReadOnlyList<RewardRowData> BuildRows(IReadOnlyDictionary<string, long> totals);
     }
 
-    /// <summary>Session-local content lookup and reusable reward-row projection, not a flow owner.</summary>
+    /// <summary>Reward content lookup and reward-row projection for one session.</summary>
     public sealed class RewardCatalogPresenter : IRewardCurrencyResolver, IRewardCatalog, IRewardRowBuilder
     {
         #region Catalogue

@@ -13,7 +13,7 @@ namespace Vertigo.WheelOfFortune.UI
         void CancelAll();
     }
 
-    /// <summary>Owns a prewarmed icon pool. Cancellation never invokes gameplay completion.</summary>
+    /// <summary>Flies reward icons from a prewarmed pool; cancelling never invokes completion.</summary>
     [DisallowMultipleComponent]
     public sealed class RewardFlyAnimator : MonoBehaviour, IRewardFlight
     {

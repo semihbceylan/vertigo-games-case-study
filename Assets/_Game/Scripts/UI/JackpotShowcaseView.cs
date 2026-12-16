@@ -7,7 +7,7 @@ using Vertigo.WheelOfFortune.Data;
 
 namespace Vertigo.WheelOfFortune.UI
 {
-    /// <summary>Authored modal reward showcase. Completion is emitted only after dismissal finishes.</summary>
+    /// <summary>Modal reward showcase; reports completion only after it is dismissed.</summary>
     [DisallowMultipleComponent]
     public sealed class JackpotShowcaseView : MonoBehaviour, IRewardShowcase
     {
@@ -104,7 +104,7 @@ namespace Vertigo.WheelOfFortune.UI
                 .SetEase(_animation.FadeEase).SetUpdate(true).SetLink(gameObject).OnComplete(OnDismissComplete);
         }
 
-        /// <summary>Cancellation never raises Dismissed or advances the session.</summary>
+        /// <summary>Hides at once without raising Dismissed.</summary>
         public void HideImmediate()
         {
             _isShowing = false;
@@ -161,7 +161,10 @@ namespace Vertigo.WheelOfFortune.UI
 
         private void OnValidate()
         {
-            if (!_group) _group = GetComponent<CanvasGroup>();
+            if (!_group)
+            {
+                _group = GetComponent<CanvasGroup>();
+            }
             if (!_group || !_dismissButton || !_flash || !_bigIcon || !_titleLabel || !_amountLabel || !_animation)
             {
                 Debug.LogError("Showcase requires authored widget references and an animation profile.", this);

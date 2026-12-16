@@ -25,8 +25,8 @@ namespace Vertigo.WheelOfFortune.UI
     }
 
     /// <summary>
-    /// Accumulated rewards panel. Rows are pooled instances of an authored prefab, keyed by reward
-    /// id, so when a reward is inserted the rows below ease into their new slots.
+    /// Run rewards panel. Rows are pooled prefab instances keyed
+    /// by reward ID and ease into place when a reward is inserted.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class RewardsListView : MonoBehaviour, IRewardRowTargets
@@ -280,7 +280,10 @@ namespace Vertigo.WheelOfFortune.UI
             if (!_content)
             {
                 Transform content = transform.Find("ui_layout_rewards_content");
-                if (content) _content = (RectTransform)content;
+                if (content)
+                {
+                    _content = (RectTransform)content;
+                }
             }
             if (!_content || !_rowPrefab || !_animation || !_countAnimation)
             {

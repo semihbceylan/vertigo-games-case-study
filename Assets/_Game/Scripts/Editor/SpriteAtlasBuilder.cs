@@ -8,10 +8,7 @@ using UnityEngine.U2D;
 
 namespace Vertigo.WheelOfFortune.EditorTools
 {
-    /// <summary>
-    /// Builds the project's sprite atlases from the raw art folders. Reusable via the Tools menu
-    /// so atlases can be regenerated after art changes.
-    /// </summary>
+    /// <summary>Builds the sprite atlases from the raw art folders (Tools menu).</summary>
     public static class SpriteAtlasBuilder
     {
         #region Atlas Building
@@ -30,7 +27,9 @@ namespace Vertigo.WheelOfFortune.EditorTools
         public static void Rebuild()
         {
             if (!AssetDatabase.IsValidFolder(ART_FOLDER))
+            {
                 AssetDatabase.CreateFolder(GAME_FOLDER, ART_FOLDER_NAME);
+            }
 
             BuildUiAtlas();
             BuildIconAtlas();
@@ -57,7 +56,10 @@ namespace Vertigo.WheelOfFortune.EditorTools
 
         private static void AddSpritesFromTopLevel(string folder, List<Object> into)
         {
-            if (!AssetDatabase.IsValidFolder(folder)) return;
+            if (!AssetDatabase.IsValidFolder(folder))
+            {
+                return;
+            }
 
             string[] files = Directory.GetFiles(folder, "*.png", SearchOption.TopDirectoryOnly);
             for (int i = 0; i < files.Length; i++)
@@ -101,10 +103,14 @@ namespace Vertigo.WheelOfFortune.EditorTools
             });
 
             if (sources.Count > 0)
+            {
                 SpriteAtlasExtensions.Add(atlas, sources.ToArray());
+            }
 
             if (AssetDatabase.LoadAssetAtPath<SpriteAtlas>(path))
+            {
                 AssetDatabase.DeleteAsset(path);
+            }
 
             AssetDatabase.CreateAsset(atlas, path);
             EditorUtility.SetDirty(atlas);

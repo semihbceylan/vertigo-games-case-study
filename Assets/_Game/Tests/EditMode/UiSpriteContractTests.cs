@@ -15,7 +15,10 @@ namespace Vertigo.WheelOfFortune.Tests
             var scene = EditorTestScenes.Open(GAME_SCENE);
             try
             {
-                foreach (GameObject root in scene.GetRootGameObjects()) ValidateHierarchy(root);
+                foreach (GameObject root in scene.GetRootGameObjects())
+                {
+                    ValidateHierarchy(root);
+                }
             }
             finally
             {
@@ -37,9 +40,18 @@ namespace Vertigo.WheelOfFortune.Tests
                 ValidateReferences(root);
                 foreach (Image image in root.GetComponentsInChildren<Image>(true))
                 {
-                    if (!image.sprite) continue;
-                    if (image.type == Image.Type.Simple) Assert.IsTrue(image.preserveAspect, path + ": " + image.name);
-                    if (image.type != Image.Type.Sliced) continue;
+                    if (!image.sprite)
+                    {
+                        continue;
+                    }
+                    if (image.type == Image.Type.Simple)
+                    {
+                        Assert.IsTrue(image.preserveAspect, path + ": " + image.name);
+                    }
+                    if (image.type != Image.Type.Sliced)
+                    {
+                        continue;
+                    }
                     Vector4 border = image.sprite.border;
                     Assert.Greater(border.x + border.y + border.z + border.w, 0f, path + ": " + image.name);
                     Assert.LessOrEqual(border.x + border.z, image.sprite.rect.width, image.name);
@@ -105,12 +117,18 @@ namespace Vertigo.WheelOfFortune.Tests
                 Assert.AreEqual(0, UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(transform.gameObject), transform.name);
                 foreach (Component component in transform.GetComponents<Component>())
                 {
-                    if (!component) continue;
+                    if (!component)
+                    {
+                        continue;
+                    }
                     var serialized = new UnityEditor.SerializedObject(component);
                     var property = serialized.GetIterator();
                     while (property.Next(true))
                     {
-                        if (property.propertyType != UnityEditor.SerializedPropertyType.ObjectReference) continue;
+                        if (property.propertyType != UnityEditor.SerializedPropertyType.ObjectReference)
+                        {
+                            continue;
+                        }
                         Assert.IsFalse(!property.objectReferenceValue && property.objectReferenceInstanceIDValue != 0,
                             transform.name + ": " + property.propertyPath);
                     }
@@ -134,10 +152,16 @@ namespace Vertigo.WheelOfFortune.Tests
                 {
                     foreach (MonoBehaviour view in root.GetComponentsInChildren<MonoBehaviour>(true))
                     {
-                        if (!view) continue;
+                        if (!view)
+                        {
+                            continue;
+                        }
                         var serialized = new UnityEditor.SerializedObject(view);
                         var groups = serialized.FindProperty("_underlyingHud");
-                        if (groups == null) continue;
+                        if (groups == null)
+                        {
+                            continue;
+                        }
                         count++;
                         var hidden = new System.Collections.Generic.HashSet<string>();
                         for (int i = 0; i < groups.arraySize; i++)
@@ -171,7 +195,10 @@ namespace Vertigo.WheelOfFortune.Tests
                 {
                     foreach (Image image in root.GetComponentsInChildren<Image>(true))
                     {
-                        if (image.type != Image.Type.Sliced) continue;
+                        if (image.type != Image.Type.Sliced)
+                        {
+                            continue;
+                        }
                         count++;
                         Assert.IsTrue(image.sprite, image.name);
                         Vector4 border = image.sprite.border;
@@ -198,9 +225,15 @@ namespace Vertigo.WheelOfFortune.Tests
                 {
                     foreach (Image image in root.GetComponentsInChildren<Image>(true))
                     {
-                        if (!image.sprite || image.type != Image.Type.Simple) continue;
+                        if (!image.sprite || image.type != Image.Type.Simple)
+                        {
+                            continue;
+                        }
                         // Generated screen-space gradients deliberately stretch to cover their panel.
-                        if (string.IsNullOrEmpty(UnityEditor.AssetDatabase.GetAssetPath(image.sprite))) continue;
+                        if (string.IsNullOrEmpty(UnityEditor.AssetDatabase.GetAssetPath(image.sprite)))
+                        {
+                            continue;
+                        }
                         Assert.IsTrue(image.preserveAspect, image.name);
                     }
                 }

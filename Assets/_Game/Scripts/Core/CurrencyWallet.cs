@@ -30,8 +30,7 @@ namespace Vertigo.WheelOfFortune.Core
     }
 
     /// <summary>
-    /// Persistent currency balances, independent of rewards at risk in a run. A currency with no saved
-    /// balance starts at its configured starting balance; once saved, the stored value always wins.
+    /// Persistent currency balances. An unsaved currency starts at its configured starting balance.
     /// </summary>
     public sealed class CurrencyWallet : ICurrencyWallet
     {

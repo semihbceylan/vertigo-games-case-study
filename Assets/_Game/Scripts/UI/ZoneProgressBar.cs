@@ -9,9 +9,8 @@ using Vertigo.WheelOfFortune.Data;
 namespace Vertigo.WheelOfFortune.UI
 {
     /// <summary>
-    /// Horizontal zone progression strip. Renders a sliding window of numbered zone nodes; only the
-    /// current zone shows a background card and frame, both taken from the zone rule asset.
-    /// Node sizing is computed from the bar rect so the editor preview and play mode match.
+    /// Zone strip: a sliding window of numbered zones; the
+    /// current zone's card and frame come from its zone rule.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ZoneProgressBar : MonoBehaviour
@@ -151,9 +150,8 @@ namespace Vertigo.WheelOfFortune.UI
         #region Transition
 
         /// <summary>
-        /// Slides the numbered strip from the displayed zone to <paramref name="newZone"/>, cross-fading
-        /// the current-zone card. The final layout is applied on completion. Returns null when there
-        /// is nothing to animate, in which case the strip is set instantly.
+        /// Slides the strip to <paramref name="newZone"/>, cross-fading the current-zone
+        /// card. Returns null, setting the strip at once, when there is nothing to animate.
         /// </summary>
         public Sequence PlayTransition(int newZone, ZoneCatalog zones)
         {

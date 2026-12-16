@@ -5,10 +5,7 @@ using Vertigo.WheelOfFortune.Core;
 
 namespace Vertigo.WheelOfFortune.Data
 {
-    /// <summary>
-    /// Top-level, editor-configurable entry point that ties zone progression, randomness and the
-    /// revive economy together. Runtime state is never stored here.
-    /// </summary>
+    /// <summary>Top-level game configuration: zones, randomness and the revive economy.</summary>
     [CreateAssetMenu(menuName = "Wheel of Fortune/Game Configuration", fileName = "GameConfig")]
     public sealed class GameConfiguration : ScriptableObject
     {

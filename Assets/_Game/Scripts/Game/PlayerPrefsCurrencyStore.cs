@@ -5,7 +5,7 @@ using Vertigo.WheelOfFortune.Core;
 
 namespace Vertigo.WheelOfFortune.Game
 {
-    /// <summary>Local demo persistence, not an authoritative or tamper-resistant economy backend.</summary>
+    /// <summary>Local demo persistence in PlayerPrefs.</summary>
     public sealed class PlayerPrefsCurrencyStore : ICurrencyStore
     {
         #region Persistence

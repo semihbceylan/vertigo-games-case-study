@@ -21,7 +21,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
             {
                 var view = (Behaviour)candidate;
-                if (view.gameObject.scene != SceneManager.GetActiveScene() || !view.isActiveAndEnabled) continue;
+                if (view.gameObject.scene != SceneManager.GetActiveScene() || !view.isActiveAndEnabled)
+                {
+                    continue;
+                }
                 count++;
                 var image = (UnityEngine.UI.Image)type.GetField("_target", FLAGS).GetValue(view);
                 Assert.IsTrue(image);

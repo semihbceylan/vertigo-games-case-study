@@ -9,7 +9,6 @@ namespace Vertigo.WheelOfFortune.Game
 {
     /// <summary>
     /// Plays what the session asks for and reports completion through the supplied callbacks.
-    /// It never decides flow: the session's state objects do.
     /// </summary>
     public sealed class SessionPresenter : ISessionPresentation
     {

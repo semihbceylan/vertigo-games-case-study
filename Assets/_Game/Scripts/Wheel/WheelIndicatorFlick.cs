@@ -5,8 +5,7 @@ using Vertigo.WheelOfFortune.Data;
 namespace Vertigo.WheelOfFortune.Wheel
 {
     /// <summary>
-    /// Kicks the pointer aside on every slice tick and springs it back. One reusable sequence is
-    /// restarted per tick, so a fast spin allocates nothing. Purely cosmetic; never affects flow.
+    /// Kicks the pointer aside on every slice tick and springs it back, restarting one reusable sequence.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class WheelIndicatorFlick : MonoBehaviour
@@ -82,7 +81,10 @@ namespace Vertigo.WheelOfFortune.Wheel
 
         private void OnValidate()
         {
-            if (!_ticker) _ticker = GetComponent<WheelSliceTickSound>();
+            if (!_ticker)
+            {
+                _ticker = GetComponent<WheelSliceTickSound>();
+            }
             if (!_indicator || !_ticker || !_animation)
             {
                 Debug.LogError("WheelIndicatorFlick requires serialized indicator, ticker and animation profile.", this);

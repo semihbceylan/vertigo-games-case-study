@@ -4,9 +4,7 @@ using System.Collections.Generic;
 namespace Vertigo.WheelOfFortune.Core
 {
     /// <summary>
-    /// Sole owner of gameplay and presentation flow. States accept commands polymorphically;
-    /// views report operation completion rather than maintaining a second set of flow flags.
-    /// A null presentation supports manually resolved spins in headless tests.
+    /// Runs the session flow through state objects. A null presentation lets tests resolve spins by hand.
     /// </summary>
     public sealed class GameSession : ISessionCommands, ISessionSnapshot, IReviveOffer
     {
@@ -102,7 +100,7 @@ namespace Vertigo.WheelOfFortune.Core
         public bool IsCompleted { get { return _state.IsCompleted; } }
         public bool IsZoneTransitioning { get { return _state.IsZoneTransitioning; } }
 
-        /// <summary>Current state's type name, for diagnostics only; flow never branches on it.</summary>
+        /// <summary>Current state's name, for diagnostics only.</summary>
         public string StateName { get { return _state.GetType().Name; } }
 
         #endregion
@@ -152,7 +150,7 @@ namespace Vertigo.WheelOfFortune.Core
             return _state.TryRevive();
         }
 
-        /// <summary>Development command accepted only while ready, not during asynchronous work.</summary>
+        /// <summary>Debug command, accepted only while ready.</summary>
         public void JumpToZone(int zone)
         {
             _state.JumpToZone(zone);
@@ -382,10 +380,7 @@ namespace Vertigo.WheelOfFortune.Core
             }
         }
 
-        /// <summary>
-        /// Run banked. One instance ends a run cashed out early; the other ends it by clearing the
-        /// final zone, which the results presentation celebrates.
-        /// </summary>
+        /// <summary>Run banked, either by leaving early or by clearing the final zone.</summary>
         private sealed class CompletedState : SessionState
         {
             private readonly bool _isMissionComplete;

@@ -23,7 +23,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(controllerType))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) controller = component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    controller = component;
+                }
             }
             Assert.IsTrue(controller);
             object session = controllerType.GetField("_session", FLAGS).GetValue(controller);
@@ -34,7 +37,10 @@ namespace Vertigo.WheelOfFortune.Tests
             for (int i = 0; i < count; i++)
             {
                 object slice = wheel.GetType().GetProperty("Item").GetValue(wheel, new object[] { i });
-                if ((bool)slice.GetType().GetField("IsBomb").GetValue(slice)) continue;
+                if ((bool)slice.GetType().GetField("IsBomb").GetValue(slice))
+                {
+                    continue;
+                }
                 rewardIndex = i;
                 break;
             }
@@ -61,7 +67,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(controllerType))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) controller = component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    controller = component;
+                }
             }
             Assert.IsTrue(controller);
             object presenter = controllerType.GetField("_presentation", FLAGS).GetValue(controller);
@@ -96,7 +105,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(controllerType))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) controller = component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    controller = component;
+                }
             }
             Assert.IsTrue(controller);
             object wheelView = controllerType.GetField("_wheelView", FLAGS).GetValue(controller);
@@ -120,7 +132,10 @@ namespace Vertigo.WheelOfFortune.Tests
                     bool isBomb = (bool)slice.GetType().GetField("IsBomb").GetValue(slice);
                     var amount = (Component)layoutType.GetMethod("GetAmountText").Invoke(layout, new object[] { i });
                     Assert.AreEqual(!isBomb, amount.gameObject.activeSelf);
-                    if (!amount.gameObject.activeSelf) hiddenAmounts++;
+                    if (!amount.gameObject.activeSelf)
+                    {
+                        hiddenAmounts++;
+                    }
                 }
                 Assert.AreEqual(wheelType.GetProperty("BombCount").GetValue(wheel), hiddenAmounts);
             }

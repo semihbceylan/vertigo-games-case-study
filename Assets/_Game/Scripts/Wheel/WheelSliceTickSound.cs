@@ -4,9 +4,8 @@ using UnityEngine;
 namespace Vertigo.WheelOfFortune.Wheel
 {
     /// <summary>
-    /// Ratchet tick: plays a click every time a slice boundary passes under the pointer while the
-    /// wheel is spinning, and notifies local observers such as the pointer flick. Pure observer —
-    /// never affects the outcome.
+    /// Plays a click whenever a slice boundary passes the pointer
+    /// during a spin and raises <see cref="SliceTicked"/>.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class WheelSliceTickSound : MonoBehaviour
@@ -103,9 +102,18 @@ namespace Vertigo.WheelOfFortune.Wheel
 
         private void OnValidate()
         {
-            if (!_wheelLayout) _wheelLayout = GetComponentInChildren<WheelLayout>(true);
-            if (!_wheelSpinner) _wheelSpinner = GetComponent<WheelSpinner>();
-            if (!_audioSource) _audioSource = GetComponent<AudioSource>();
+            if (!_wheelLayout)
+            {
+                _wheelLayout = GetComponentInChildren<WheelLayout>(true);
+            }
+            if (!_wheelSpinner)
+            {
+                _wheelSpinner = GetComponent<WheelSpinner>();
+            }
+            if (!_audioSource)
+            {
+                _audioSource = GetComponent<AudioSource>();
+            }
             if (!_rotationTarget || !_wheelLayout || !_wheelSpinner || !_audioSource || !_clickClip)
             {
                 Debug.LogError("WheelSliceTickSound requires serialized rotation, layout, spinner, audio source and clip.", this);

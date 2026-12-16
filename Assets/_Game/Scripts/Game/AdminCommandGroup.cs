@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Vertigo.WheelOfFortune.Game
 {
-    /// <summary>One group of admin panel buttons. The panel binds, refreshes and reads every group.</summary>
+    /// <summary>One group of admin panel buttons.</summary>
     public abstract class AdminCommandGroup : MonoBehaviour
     {
         #region Binding

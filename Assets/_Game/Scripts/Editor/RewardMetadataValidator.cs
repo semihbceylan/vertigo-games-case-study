@@ -5,7 +5,7 @@ using Vertigo.WheelOfFortune.Data;
 
 namespace Vertigo.WheelOfFortune.EditorTools
 {
-    /// <summary>Reports rewards with missing authored metadata; never infers behaviour from IDs.</summary>
+    /// <summary>Reports rewards with missing authored metadata.</summary>
     public static class RewardMetadataValidator
     {
         #region Menu

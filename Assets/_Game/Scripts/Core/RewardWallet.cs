@@ -2,10 +2,7 @@ using System.Collections.Generic;
 
 namespace Vertigo.WheelOfFortune.Core
 {
-    /// <summary>
-    /// Accumulates rewards gathered during a run. Holds only runtime state - configuration
-    /// lives in ScriptableObjects. Cleared when a bomb is hit.
-    /// </summary>
+    /// <summary>Rewards collected in the current run; a bomb clears them.</summary>
     public sealed class RewardWallet
     {
         #region Run Rewards

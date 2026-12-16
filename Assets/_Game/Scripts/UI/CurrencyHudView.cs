@@ -6,8 +6,7 @@ using Vertigo.WheelOfFortune.Data;
 namespace Vertigo.WheelOfFortune.UI
 {
     /// <summary>
-    /// Persistent balances shown on the loss panel, plus an explicitly non-transactional demo
-    /// top-up panel. Balance changes arrive through the session event bus.
+    /// Persistent balances shown on the loss panel, plus a demo top-up panel that grants currency for free.
     /// </summary>
     public sealed class CurrencyHudView : MonoBehaviour, ICurrencyHudView
     {

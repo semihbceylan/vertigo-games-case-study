@@ -7,8 +7,8 @@ using Vertigo.WheelOfFortune.Data;
 namespace Vertigo.WheelOfFortune.UI
 {
     /// <summary>
-    /// Rolls a label from the amount it shows to a new amount. Interpolates progress rather than
-    /// the value itself, so large amounts stay exact. Owned by the view that owns the label.
+    /// Rolls a label to a new amount. Interpolates progress
+    /// rather than the value, so large amounts stay exact.
     /// </summary>
     public sealed class AmountCounter
     {

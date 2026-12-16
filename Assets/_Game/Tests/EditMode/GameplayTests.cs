@@ -47,7 +47,9 @@ namespace Vertigo.WheelOfFortune.Tests
         {
             var slices = new WheelSlice[rewardIds.Length];
             for (int i = 0; i < rewardIds.Length; i++)
+            {
                 slices[i] = new WheelSlice(false, new RewardGrant(rewardIds[i], 10));
+            }
             return new ZoneWheel(slices);
         }
 
@@ -55,9 +57,11 @@ namespace Vertigo.WheelOfFortune.Tests
         {
             var slices = new WheelSlice[sliceCount];
             for (int i = 0; i < sliceCount; i++)
+            {
                 slices[i] = i == bombIndex
                     ? WheelSlice.Bomb
                     : new WheelSlice(false, new RewardGrant(rewardId, 10));
+            }
             return new ZoneWheel(slices);
         }
     }
@@ -336,7 +340,11 @@ namespace Vertigo.WheelOfFortune.Tests
         public void LeaveIsAllowedInSafeZoneAndBanksRewards()
         {
             var random = new ScriptedRandom();
-            for (int i = 0; i < 4; i++) random.EnqueueInt(0); // 4 spins to reach zone 5 (Safe)
+            // 4 spins to reach zone 5 (Safe)
+            for (int i = 0; i < 4; i++)
+            {
+                random.EnqueueInt(0);
+            }
 
             var session = CreateSession((z, k) => Wheels.RewardOnly("gold"), random);
 
@@ -516,7 +524,10 @@ namespace Vertigo.WheelOfFortune.Tests
         public void ZeroFinalZoneKeepsRunEndless()
         {
             var random = new ScriptedRandom();
-            for (int i = 0; i < 5; i++) random.EnqueueInt(0);
+            for (int i = 0; i < 5; i++)
+            {
+                random.EnqueueInt(0);
+            }
 
             var session = CreateSession((z, k) => Wheels.RewardOnly("gold"), random);
 

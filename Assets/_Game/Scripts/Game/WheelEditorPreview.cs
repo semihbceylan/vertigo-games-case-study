@@ -6,8 +6,7 @@ using Vertigo.WheelOfFortune.Wheel;
 namespace Vertigo.WheelOfFortune.Game
 {
     /// <summary>
-    /// Edit-mode only: renders the starting zone's wheel so the scene looks like a fresh run.
-    /// Uses the configured seed so the preview is stable; it does nothing at runtime.
+    /// Edit mode only: shows the starting zone's wheel, using the configured seed so the preview is stable.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class WheelEditorPreview : MonoBehaviour
@@ -26,7 +25,10 @@ namespace Vertigo.WheelOfFortune.Game
 
         private void OnValidate()
         {
-            if (!_wheelView) _wheelView = GetComponentInChildren<WheelView>(true);
+            if (!_wheelView)
+            {
+                _wheelView = GetComponentInChildren<WheelView>(true);
+            }
             if (Application.isPlaying || !_configuration || !_configuration.Zones || !_wheelView || _isPreviewQueued)
             {
                 return;

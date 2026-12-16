@@ -19,7 +19,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) return component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    return component;
+                }
             }
             return null;
         }
@@ -45,12 +48,18 @@ namespace Vertigo.WheelOfFortune.Tests
             float window = (float)admin.GetType().GetField("_tapWindow", FIELDS).GetValue(admin);
             Assert.AreEqual(0f, Window(admin).alpha);
 
-            for (int i = 0; i < required - 1; i++) Invoke(admin, "OnTriggerTapped");
+            for (int i = 0; i < required - 1; i++)
+            {
+                Invoke(admin, "OnTriggerTapped");
+            }
             yield return new WaitForSecondsRealtime(window + SLOW_TAP_MARGIN);
             Invoke(admin, "OnTriggerTapped");
             Assert.AreEqual(0f, Window(admin).alpha, "Taps spread beyond the window must not open the panel.");
 
-            for (int i = 0; i < required; i++) Invoke(admin, "OnTriggerTapped");
+            for (int i = 0; i < required; i++)
+            {
+                Invoke(admin, "OnTriggerTapped");
+            }
             Assert.AreEqual(1f, Window(admin).alpha);
             Assert.IsTrue(Window(admin).blocksRaycasts);
             Invoke(admin, "Close");

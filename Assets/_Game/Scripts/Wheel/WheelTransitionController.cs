@@ -11,7 +11,7 @@ namespace Vertigo.WheelOfFortune.Wheel
         void Cancel();
     }
 
-    /// <summary>Owns wheel movement, geometry and one reusable incoming disc, not game flow.</summary>
+    /// <summary>Moves the wheel between zones using one reusable incoming disc.</summary>
     public sealed class WheelTransitionController : MonoBehaviour, IWheelTransition
     {
         #region Configuration and Runtime

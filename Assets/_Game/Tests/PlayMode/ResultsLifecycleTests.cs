@@ -24,7 +24,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(_type))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) _view = component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    _view = component;
+                }
             }
             Assert.IsTrue(_view);
             _hud = ((CanvasGroup[])Field("_underlyingHud"))[0];
@@ -34,7 +37,10 @@ namespace Vertigo.WheelOfFortune.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            if (_view) _type.GetMethod("HideImmediate").Invoke(_view, null);
+            if (_view)
+            {
+                _type.GetMethod("HideImmediate").Invoke(_view, null);
+            }
             yield return null;
         }
 

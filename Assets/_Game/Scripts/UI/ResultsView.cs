@@ -9,9 +9,8 @@ using Vertigo.WheelOfFortune.Data;
 namespace Vertigo.WheelOfFortune.UI
 {
     /// <summary>
-    /// End-of-run summary. Lists every banked reward as a pooled tile inside a horizontally
-    /// scrolling, masked viewport and fades in/out with its panel animation profile. Clearing the
-    /// final zone shows celebratory copy; cashing out early shows the plain summary.
+    /// End-of-run summary: banked rewards in a horizontally scrolling row
+    /// of pooled tiles. Clearing the final zone shows celebratory copy.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ResultsView : MonoBehaviour, IResultsInput, IResultsPanelView
@@ -196,14 +195,32 @@ namespace Vertigo.WheelOfFortune.UI
 
         private void OnValidate()
         {
-            if (!_group) _group = GetComponent<CanvasGroup>();
+            if (!_group)
+            {
+                _group = GetComponent<CanvasGroup>();
+            }
             foreach (Transform child in GetComponentsInChildren<Transform>(true))
             {
-                if (!_content && child.name == "ui_layout_results_content") _content = (RectTransform)child;
-                if (!_scroll && child.name == "ui_scroll_results") _scroll = child.GetComponent<ScrollRect>();
-                if (!_restartButton && child.name == "ui_button_results_restart") _restartButton = child.GetComponent<UIButton>();
-                if (!_title && child.name == "ui_text_results_title_value") _title = child.GetComponent<TMP_Text>();
-                if (!_actionLabel && child.name == "ui_text_results_restart_value") _actionLabel = child.GetComponent<TMP_Text>();
+                if (!_content && child.name == "ui_layout_results_content")
+                {
+                    _content = (RectTransform)child;
+                }
+                if (!_scroll && child.name == "ui_scroll_results")
+                {
+                    _scroll = child.GetComponent<ScrollRect>();
+                }
+                if (!_restartButton && child.name == "ui_button_results_restart")
+                {
+                    _restartButton = child.GetComponent<UIButton>();
+                }
+                if (!_title && child.name == "ui_text_results_title_value")
+                {
+                    _title = child.GetComponent<TMP_Text>();
+                }
+                if (!_actionLabel && child.name == "ui_text_results_restart_value")
+                {
+                    _actionLabel = child.GetComponent<TMP_Text>();
+                }
             }
             if (!_group || !_content || !_scroll || !_restartButton || !_tilePrefab || !_animation || !_title || !_actionLabel)
             {

@@ -21,7 +21,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene() && component.gameObject.activeInHierarchy) view = component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene() && component.gameObject.activeInHierarchy)
+                {
+                    view = component;
+                }
             }
             Assert.IsTrue(view);
             const BindingFlags FLAGS = BindingFlags.Instance | BindingFlags.NonPublic;

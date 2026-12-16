@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace Vertigo.WheelOfFortune.Wheel
 {
-    /// <summary>Serialized wheel-disc references survive typed cloning without runtime discovery.</summary>
+    /// <summary>Serialized parts of one wheel disc, kept when the disc is cloned.</summary>
     public sealed class WheelDiscView : MonoBehaviour, IWheelDisc
     {
         #region Serialized References

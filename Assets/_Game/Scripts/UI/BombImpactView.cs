@@ -16,8 +16,8 @@ namespace Vertigo.WheelOfFortune.UI
     }
 
     /// <summary>
-    /// Bomb hit presentation: shakes the wheel, flashes the screen and grows the bomb icon. It owns
-    /// no flow; cancellation never invokes the hand-off callback.
+    /// Bomb hit: shakes the wheel, flashes the screen and grows the
+    /// bomb icon. Cancelling never invokes the hand-off callback.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class BombImpactView : MonoBehaviour, IBombImpact

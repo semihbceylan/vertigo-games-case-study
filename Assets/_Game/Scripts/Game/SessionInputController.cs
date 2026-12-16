@@ -5,8 +5,7 @@ using Vertigo.WheelOfFortune.UI;
 namespace Vertigo.WheelOfFortune.Game
 {
     /// <summary>
-    /// Routes local button notifications to session commands with direct calls. Acceptance is
-    /// decided by the session's current state object, so adding a state needs no change here.
+    /// Forwards button clicks to session commands; the current state decides whether each is accepted.
     /// </summary>
     public sealed class SessionInputController
     {

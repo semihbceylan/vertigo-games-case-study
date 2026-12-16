@@ -126,7 +126,10 @@ namespace Vertigo.WheelOfFortune.Tests
             {
                 var reward = AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(guid));
                 string id = (string)reward.GetType().GetProperty("RewardId").GetValue(reward);
-                if (type.GetMethod("Resolve").Invoke(presenter, new object[] { id }) != null) resolved++;
+                if (type.GetMethod("Resolve").Invoke(presenter, new object[] { id }) != null)
+                {
+                    resolved++;
+                }
             }
             Assert.Greater(resolved, 0);
         }

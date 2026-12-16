@@ -3,9 +3,8 @@ using System;
 namespace Vertigo.WheelOfFortune.Core
 {
     /// <summary>
-    /// Debug decorator for the spin random source: the next draw can be forced to a chosen slot,
-    /// after which draws come from the wrapped source again. A forced value outside the requested
-    /// range is discarded rather than returned, so it can never select a slot the wheel lacks.
+    /// Debug random source whose next draw can be forced to
+    /// a slot; a forced value outside the range is ignored.
     /// </summary>
     public sealed class ForcedOutcomeRandom : IRandomSource
     {

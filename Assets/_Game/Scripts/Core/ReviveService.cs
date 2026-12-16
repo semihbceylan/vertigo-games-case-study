@@ -4,8 +4,7 @@ using System.Collections.Generic;
 namespace Vertigo.WheelOfFortune.Core
 {
     /// <summary>
-    /// Prices, pays for and restores revives within one run. A service built without a policy
-    /// offers no revives.
+    /// Prices, pays for and restores revives within one run; without a policy it offers none.
     /// </summary>
     public sealed class ReviveService
     {
@@ -65,8 +64,8 @@ namespace Vertigo.WheelOfFortune.Core
         }
 
         /// <summary>
-        /// Spends the zone's revive cost and restores the cleared rewards into the run wallet.
-        /// Returns false, changing nothing, when no revive is left or the balance is too low.
+        /// Spends the zone's revive cost and restores the cleared rewards. Returns
+        /// false, changing nothing, when no revive is left or the balance is too low.
         /// </summary>
         public bool TryRevive(int zone, RewardWallet wallet)
         {

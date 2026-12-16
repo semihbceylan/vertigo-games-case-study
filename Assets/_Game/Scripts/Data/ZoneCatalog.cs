@@ -5,8 +5,7 @@ using Vertigo.WheelOfFortune.Core;
 namespace Vertigo.WheelOfFortune.Data
 {
     /// <summary>
-    /// Session-scoped view of the zone configuration. Every zone is resolved by the core
-    /// <see cref="ZoneRules"/> used by gameplay; the asset is only looked up for its visuals and wheel.
+    /// Resolves zones through the core <see cref="ZoneRules"/> and looks up each rule's visuals and wheel.
     /// </summary>
     public sealed class ZoneCatalog
     {

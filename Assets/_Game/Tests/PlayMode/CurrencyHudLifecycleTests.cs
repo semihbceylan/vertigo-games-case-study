@@ -26,7 +26,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) return component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    return component;
+                }
             }
             Assert.Fail("Missing scene component " + typeName);
             return null;
@@ -49,7 +52,10 @@ namespace Vertigo.WheelOfFortune.Tests
             for (int i = 0; i < slices; i++)
             {
                 object slice = wheel.GetType().GetProperty("Item").GetValue(wheel, new object[] { i });
-                if (!(bool)slice.GetType().GetField("IsBomb").GetValue(slice)) continue;
+                if (!(bool)slice.GetType().GetField("IsBomb").GetValue(slice))
+                {
+                    continue;
+                }
                 session.GetType().GetMethod("ResolveSpin").Invoke(session, new object[] { i });
                 break;
             }
@@ -78,7 +84,10 @@ namespace Vertigo.WheelOfFortune.Tests
                 Assert.IsTrue((bool)session.GetType().GetProperty("IsRestartAllowed").GetValue(session));
                 foreach (Button button in panel.GetComponentsInChildren<Button>(true))
                 {
-                    if (button.name.Contains("close")) continue;
+                    if (button.name.Contains("close"))
+                    {
+                        continue;
+                    }
                     Assert.IsFalse(button.interactable);
                     Assert.AreEqual(0, button.onClick.GetPersistentEventCount());
                     button.onClick.Invoke();
@@ -122,7 +131,10 @@ namespace Vertigo.WheelOfFortune.Tests
             for (int i = 0; i < count; i++)
             {
                 object slice = wheel.GetType().GetProperty("Item").GetValue(wheel, new object[] { i });
-                if (!(bool)slice.GetType().GetField("IsBomb").GetValue(slice)) continue;
+                if (!(bool)slice.GetType().GetField("IsBomb").GetValue(slice))
+                {
+                    continue;
+                }
                 session.GetType().GetMethod("ResolveSpin").Invoke(session, new object[] { i });
                 break;
             }

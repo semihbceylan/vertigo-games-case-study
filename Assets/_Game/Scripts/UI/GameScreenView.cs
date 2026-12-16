@@ -5,10 +5,7 @@ using Vertigo.WheelOfFortune.Data;
 
 namespace Vertigo.WheelOfFortune.UI
 {
-    /// <summary>
-    /// HUD facade: zone strip and maps, run rewards and the leave button. Child references are
-    /// serialized and only auto-filled by name inside OnValidate.
-    /// </summary>
+    /// <summary>HUD: zone strip and maps, run rewards and the leave button.</summary>
     [DisallowMultipleComponent]
     public sealed class GameScreenView : MonoBehaviour, IZoneView, IZoneTransitionView, IRunRewardsView, ILeaveButtonView
     {
@@ -65,10 +62,22 @@ namespace Vertigo.WheelOfFortune.UI
         {
             foreach (Transform child in GetComponentsInChildren<Transform>(true))
             {
-                if (!_zoneBar && child.name == "ui_panel_zone_progress_bar") _zoneBar = child.GetComponent<ZoneProgressBar>();
-                if (!_zoneMaps && child.name == "ui_panel_game_zone_maps") _zoneMaps = child.GetComponent<ZoneMapsView>();
-                if (!_rewardsList && child.name == "ui_list_rewards") _rewardsList = child.GetComponent<RewardsListView>();
-                if (!_leaveButton && child.name == "ui_button_leave") _leaveButton = child.GetComponent<UIButton>();
+                if (!_zoneBar && child.name == "ui_panel_zone_progress_bar")
+                {
+                    _zoneBar = child.GetComponent<ZoneProgressBar>();
+                }
+                if (!_zoneMaps && child.name == "ui_panel_game_zone_maps")
+                {
+                    _zoneMaps = child.GetComponent<ZoneMapsView>();
+                }
+                if (!_rewardsList && child.name == "ui_list_rewards")
+                {
+                    _rewardsList = child.GetComponent<RewardsListView>();
+                }
+                if (!_leaveButton && child.name == "ui_button_leave")
+                {
+                    _leaveButton = child.GetComponent<UIButton>();
+                }
             }
             if (!_zoneBar || !_zoneMaps || !_rewardsList || !_leaveButton)
             {

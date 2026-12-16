@@ -18,7 +18,10 @@ namespace Vertigo.WheelOfFortune.Tests
                 foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
                 {
                     var component = (Component)candidate;
-                    if (component.gameObject.scene != scene) continue;
+                    if (component.gameObject.scene != scene)
+                    {
+                        continue;
+                    }
                     count++;
                     var serialized = new SerializedObject(component);
                     foreach (string field in new[] { "_group", "_dismissButton", "_flash", "_bigIcon",

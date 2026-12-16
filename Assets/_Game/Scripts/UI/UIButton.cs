@@ -5,8 +5,7 @@ using UnityEngine.UI;
 namespace Vertigo.WheelOfFortune.UI
 {
     /// <summary>
-    /// Reusable button wrapper. Registers its click listener in code (never via Inspector OnClick)
-    /// and uses an editor-wired <see cref="Button"/> reference.
+    /// Button wrapper that registers its click listener in code, not through the Inspector OnClick list.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Button))]

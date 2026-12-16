@@ -8,7 +8,7 @@ namespace Vertigo.WheelOfFortune.Core
         string ResolveCurrencyId(string rewardId);
     }
 
-    /// <summary>Session-scoped successful-run settlement. Does not control session progression.</summary>
+    /// <summary>Banks a completed run's currency rewards into the persistent wallet.</summary>
     public sealed class RunCurrencySettlement
     {
         #region Construction

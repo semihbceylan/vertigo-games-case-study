@@ -4,10 +4,8 @@ using UnityEngine.UI;
 namespace Vertigo.WheelOfFortune.UI
 {
     /// <summary>
-    /// Full-screen elliptical vignette. Darkens the edges of its overlay, reaching further in from
-    /// the left and right than from the top and bottom. Optional fractal noise roughens the edge
-    /// and mottles the fade so it reads as a texture rather than a clean gradient. The gradient texture is generated when the
-    /// component is enabled or a setting changes, and is destroyed when the component is disabled.
+    /// Full-screen elliptical vignette with optional fractal noise. Its texture
+    /// is generated on enable or when a setting changes and destroyed on disable.
     /// </summary>
     [ExecuteAlways]
     [DisallowMultipleComponent]

@@ -26,12 +26,18 @@ namespace Vertigo.WheelOfFortune.UI
 
         public void Hide()
         {
-            if (_isHidden) return;
+            if (_isHidden)
+            {
+                return;
+            }
             _isHidden = true;
             for (int i = 0; i < _groups.Length; i++)
             {
                 CanvasGroup group = _groups[i];
-                if (!group) continue;
+                if (!group)
+                {
+                    continue;
+                }
                 _states[i] = new State
                 {
                     Alpha = group.alpha,
@@ -46,12 +52,18 @@ namespace Vertigo.WheelOfFortune.UI
 
         public void Restore()
         {
-            if (!_isHidden) return;
+            if (!_isHidden)
+            {
+                return;
+            }
             _isHidden = false;
             for (int i = 0; i < _groups.Length; i++)
             {
                 CanvasGroup group = _groups[i];
-                if (!group) continue;
+                if (!group)
+                {
+                    continue;
+                }
                 group.alpha = _states[i].Alpha;
                 group.interactable = _states[i].IsInteractable;
                 group.blocksRaycasts = _states[i].IsBlockingRaycasts;

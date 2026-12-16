@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Vertigo.WheelOfFortune.Core
 {
-    /// <summary>Data-defined zone identity and gameplay policy; not a fixed enumeration.</summary>
+    /// <summary>A zone type's identity and gameplay policy, read from data.</summary>
     public sealed class ZoneKind
     {
         public string Id { get; }
@@ -12,14 +12,16 @@ namespace Vertigo.WheelOfFortune.Core
 
         public ZoneKind(string id, bool isBombFree, bool isLeaveAllowed)
         {
-            if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Zone identity is required.", nameof(id));
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                throw new ArgumentException("Zone identity is required.", nameof(id));
+            }
             Id = id;
             IsBombFree = isBombFree;
             IsLeaveAllowed = isLeaveAllowed;
         }
     }
 
-    /// <summary>A single reward that has been collected.</summary>
     public readonly struct RewardGrant
     {
         public readonly string RewardId;
@@ -84,12 +86,12 @@ namespace Vertigo.WheelOfFortune.Core
         #endregion
     }
 
-    /// <summary>Immutable rule snapshot shared by gameplay and presentation resolution.</summary>
+    /// <summary>Immutable zone rules shared by gameplay and UI.</summary>
     public sealed class ZoneRules
     {
         #region Zone Numbering
 
-        /// <summary>Zones are numbered from one; the single shared definition of the first zone.</summary>
+        /// <summary>Zones are numbered from one.</summary>
         public const int FIRST_ZONE = 1;
         /// <summary>Returned by <see cref="FindNextZone"/> when the rule never matches again.</summary>
         public const int NO_ZONE = 0;
@@ -129,8 +131,8 @@ namespace Vertigo.WheelOfFortune.Core
         }
 
         /// <summary>
-        /// The first zone after <paramref name="currentZone"/> resolved to <paramref name="kindId"/>,
-        /// or <see cref="NO_ZONE"/> when it never wins again before <paramref name="finalZone"/>.
+        /// First zone after <paramref name="currentZone"/> resolved to <paramref name="kindId"/>,
+        /// or <see cref="NO_ZONE"/> if none before <paramref name="finalZone"/>.
         /// </summary>
         public int FindNextZone(int currentZone, string kindId, int finalZone)
         {
@@ -210,7 +212,6 @@ namespace Vertigo.WheelOfFortune.Core
         double NextDouble();
     }
 
-    /// <summary>Default <see cref="IRandomSource"/> backed by <see cref="System.Random"/>.</summary>
     public sealed class SystemRandomSource : IRandomSource
     {
         private readonly Random _random;
@@ -224,7 +225,10 @@ namespace Vertigo.WheelOfFortune.Core
 
         public int NextInt(int minInclusive, int maxExclusive)
         {
-            if (maxExclusive <= minInclusive) return minInclusive;
+            if (maxExclusive <= minInclusive)
+            {
+                return minInclusive;
+            }
             return _random.Next(minInclusive, maxExclusive);
         }
 

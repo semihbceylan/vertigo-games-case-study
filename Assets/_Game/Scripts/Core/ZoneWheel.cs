@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 namespace Vertigo.WheelOfFortune.Core
 {
-    /// <summary>Outcome stored on a single wheel slice.</summary>
     public readonly struct WheelSlice
     {
         public readonly bool IsBomb;
@@ -53,7 +52,6 @@ namespace Vertigo.WheelOfFortune.Core
         #endregion
     }
 
-    /// <summary>A weighted reward pool entry used to fill non-bomb slices.</summary>
     public readonly struct RewardPoolEntry
     {
         public readonly string RewardId;
@@ -68,15 +66,14 @@ namespace Vertigo.WheelOfFortune.Core
         }
     }
 
-    /// <summary>Creates the wheel for a given zone. Implemented by the Unity configuration layer.</summary>
     public interface IZoneWheelFactory
     {
         ZoneWheel CreateWheel(int zone, ZoneKind kind, IRandomSource random);
     }
 
     /// <summary>
-    /// Builds a <see cref="ZoneWheel"/>: Normal zones get exactly one bomb, Safe/Super get none.
-    /// Rewards are drawn from the weighted pool.
+    /// Builds a zone wheel: one bomb in a random slot unless
+    /// the zone is bomb-free, rewards from the weighted pool.
     /// </summary>
     public sealed class ZoneWheelBuilder
     {

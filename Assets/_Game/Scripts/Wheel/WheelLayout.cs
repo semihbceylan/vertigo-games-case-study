@@ -7,9 +7,7 @@ using UnityEngine.UI;
 namespace Vertigo.WheelOfFortune.Wheel
 {
     /// <summary>
-    /// Places pooled slice slots on a circle: angleStep = 360 / sliceCount,
-    /// angle = startAngle + index * angleStep, x = sin(angle) * radius, y = cos(angle) * radius.
-    /// Slots are children of the rotating wheel so they spin with it.
+    /// Places pooled slice slots on a circle; slots are children of the rotating wheel so they spin with it.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class WheelLayout : MonoBehaviour
@@ -80,9 +78,7 @@ namespace Vertigo.WheelOfFortune.Wheel
 
         #region Layout
 
-        /// <summary>
-        /// Scales only the icon inside its slot so prize counts stay in uniform spots.
-        /// </summary>
+        /// <summary>Scales only the icon inside its slot so prize counts stay in uniform spots.</summary>
         public void SetSlotIconScale(int index, float scale)
         {
             GetSlot(index).Icon.rectTransform.localScale = new Vector3(scale, scale, 1f);

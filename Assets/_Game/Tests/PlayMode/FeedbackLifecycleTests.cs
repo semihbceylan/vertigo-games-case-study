@@ -20,7 +20,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) view = component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    view = component;
+                }
             }
             Assert.IsTrue(view);
             const BindingFlags FLAGS = BindingFlags.Instance | BindingFlags.NonPublic;
@@ -64,7 +67,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) controller = component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    controller = component;
+                }
             }
             const BindingFlags FLAGS = BindingFlags.Instance | BindingFlags.NonPublic;
             object presenter = type.GetField("_presentation", FLAGS).GetValue(controller);
@@ -93,7 +99,10 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene == SceneManager.GetActiveScene()) view = component;
+                if (component.gameObject.scene == SceneManager.GetActiveScene())
+                {
+                    view = component;
+                }
             }
             Assert.IsTrue(view);
             const BindingFlags FLAGS = BindingFlags.Instance | BindingFlags.NonPublic;

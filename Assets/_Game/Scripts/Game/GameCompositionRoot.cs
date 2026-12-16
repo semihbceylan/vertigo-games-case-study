@@ -7,9 +7,8 @@ using Vertigo.WheelOfFortune.Wheel;
 namespace Vertigo.WheelOfFortune.Game
 {
     /// <summary>
-    /// Composition root: builds the session-scoped objects from serialized scene references and
-    /// pairs their subscriptions with this component's enable/disable lifecycle. It holds no flow
-    /// state and handles no input itself.
+    /// Builds the session objects from serialized scene references
+    /// and ties their subscriptions to enable and disable.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class GameCompositionRoot : MonoBehaviour
@@ -111,8 +110,8 @@ namespace Vertigo.WheelOfFortune.Game
         }
 
         /// <summary>
-        /// The first OnEnable runs before Start has composed the session, so Start binds once
-        /// composition is complete; every later enable binds here. Each binding is idempotent.
+        /// The first OnEnable runs before Start composes the
+        /// session, so Start binds then; later enables bind here.
         /// </summary>
         private void BindListeners()
         {
@@ -143,16 +142,46 @@ namespace Vertigo.WheelOfFortune.Game
 
         private void OnValidate()
         {
-            if (!_wheelView) _wheelView = GetComponentInChildren<WheelView>(true);
-            if (!_wheelSpinner) _wheelSpinner = GetComponentInChildren<WheelSpinner>(true);
-            if (!_screen) _screen = GetComponentInChildren<GameScreenView>(true);
-            if (!_lossPanel) _lossPanel = GetComponentInChildren<FeedbackView>(true);
-            if (!_results) _results = GetComponentInChildren<ResultsView>(true);
-            if (!_spinButton) _spinButton = GetComponentInChildren<SpinButton>(true);
-            if (!_rewardPresentation) _rewardPresentation = GetComponent<RewardPresentationController>();
-            if (!_wheelTransitionController) _wheelTransitionController = GetComponent<WheelTransitionController>();
-            if (!_adminPanel) _adminPanel = GetComponentInChildren<AdminPanel>(true);
-            if (!_bombImpact) _bombImpact = GetComponentInChildren<BombImpactView>(true);
+            if (!_wheelView)
+            {
+                _wheelView = GetComponentInChildren<WheelView>(true);
+            }
+            if (!_wheelSpinner)
+            {
+                _wheelSpinner = GetComponentInChildren<WheelSpinner>(true);
+            }
+            if (!_screen)
+            {
+                _screen = GetComponentInChildren<GameScreenView>(true);
+            }
+            if (!_lossPanel)
+            {
+                _lossPanel = GetComponentInChildren<FeedbackView>(true);
+            }
+            if (!_results)
+            {
+                _results = GetComponentInChildren<ResultsView>(true);
+            }
+            if (!_spinButton)
+            {
+                _spinButton = GetComponentInChildren<SpinButton>(true);
+            }
+            if (!_rewardPresentation)
+            {
+                _rewardPresentation = GetComponent<RewardPresentationController>();
+            }
+            if (!_wheelTransitionController)
+            {
+                _wheelTransitionController = GetComponent<WheelTransitionController>();
+            }
+            if (!_adminPanel)
+            {
+                _adminPanel = GetComponentInChildren<AdminPanel>(true);
+            }
+            if (!_bombImpact)
+            {
+                _bombImpact = GetComponentInChildren<BombImpactView>(true);
+            }
             if (!_configuration || !_configuration.Zones || !_wheelView || !_wheelSpinner || !_screen || !_lossPanel ||
                 !_results || !_spinButton || !_leaveButton || !_rewardPresentation ||
                 !_wheelTransitionController || !_currencyHud || !_bombImpact)

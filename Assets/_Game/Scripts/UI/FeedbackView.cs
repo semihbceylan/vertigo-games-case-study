@@ -8,10 +8,7 @@ using Vertigo.WheelOfFortune.Data;
 
 namespace Vertigo.WheelOfFortune.UI
 {
-    /// <summary>
-    /// Blocking loss panel: bomb card, recoverable-reward preview, paid revive and free restart.
-    /// A dim overlay leaves rounded spotlights over the death card and the reward preview.
-    /// </summary>
+    /// <summary>Loss panel: bomb card, the rewards a revive restores, paid revive and free restart.</summary>
     [DisallowMultipleComponent]
     public sealed class FeedbackView : MonoBehaviour, ILossPanelInput, ILossPanelView
     {
@@ -136,7 +133,6 @@ namespace Vertigo.WheelOfFortune.UI
 
         #region Loss Panel
 
-        /// <summary>Blocking loss message that requires the player to restart or revive.</summary>
         public void ShowLoss(Sprite bombIcon)
         {
             _hudVisibility.Hide();
@@ -162,7 +158,7 @@ namespace Vertigo.WheelOfFortune.UI
             _reviveStatus.text = remaining > 0 ? GetRemainingRevivesText() : _reviveLimitReachedText;
         }
 
-        /// <summary>Names the configured revive currency in player-facing copy instead of hardcoding it.</summary>
+        /// <summary>Names the configured revive currency in the panel copy.</summary>
         public void SetReviveCurrency(CurrencyDefinition currency)
         {
             if (!currency)
@@ -274,16 +270,37 @@ namespace Vertigo.WheelOfFortune.UI
 
         private void OnValidate()
         {
-            if (!_group) _group = GetComponent<CanvasGroup>();
+            if (!_group)
+            {
+                _group = GetComponent<CanvasGroup>();
+            }
             foreach (Transform child in GetComponentsInChildren<Transform>(true))
             {
-                if (!_deathScreen && child.name == "ui_image_feedback_death_screen") _deathScreen = (RectTransform)child;
-                if (!_deathIcon && child.name == "ui_image_feedback_death_value") _deathIcon = child.GetComponent<Image>();
-                if (!_restartButton && child.name == "ui_button_feedback_action") _restartButton = child.GetComponent<UIButton>();
-                if (!_dimOverlay && child.name == "ui_image_feedback_dim") _dimOverlay = child.GetComponent<Image>();
-                if (!_damageGlow && child.name == "ui_image_feedback_damage_glow") _damageGlow = child.GetComponent<Image>();
+                if (!_deathScreen && child.name == "ui_image_feedback_death_screen")
+                {
+                    _deathScreen = (RectTransform)child;
+                }
+                if (!_deathIcon && child.name == "ui_image_feedback_death_value")
+                {
+                    _deathIcon = child.GetComponent<Image>();
+                }
+                if (!_restartButton && child.name == "ui_button_feedback_action")
+                {
+                    _restartButton = child.GetComponent<UIButton>();
+                }
+                if (!_dimOverlay && child.name == "ui_image_feedback_dim")
+                {
+                    _dimOverlay = child.GetComponent<Image>();
+                }
+                if (!_damageGlow && child.name == "ui_image_feedback_damage_glow")
+                {
+                    _damageGlow = child.GetComponent<Image>();
+                }
             }
-            if (!_recoverableRewardsPanel && _recoverableRewardsList) _recoverableRewardsPanel = _recoverableRewardsList.transform.parent.gameObject;
+            if (!_recoverableRewardsPanel && _recoverableRewardsList)
+            {
+                _recoverableRewardsPanel = _recoverableRewardsList.transform.parent.gameObject;
+            }
             if (!_group || !_deathScreen || !_deathIcon || !_restartButton || !_reviveButton ||
                 !_reviveLabel || !_reviveStatus || !_recoverableRewardsPanel || !_recoverableRewardsList || !_dimOverlay ||
                 !_damageGlow || !_spotlightA || !_spotlightB || !_animation)

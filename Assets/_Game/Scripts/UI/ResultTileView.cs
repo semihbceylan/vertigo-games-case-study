@@ -39,9 +39,18 @@ namespace Vertigo.WheelOfFortune.UI
 
         private void OnValidate()
         {
-            if (!_rect) _rect = (RectTransform)transform;
-            if (!_icon) _icon = GetComponentInChildren<Image>(true);
-            if (!_count) _count = GetComponentInChildren<TMP_Text>(true);
+            if (!_rect)
+            {
+                _rect = (RectTransform)transform;
+            }
+            if (!_icon)
+            {
+                _icon = GetComponentInChildren<Image>(true);
+            }
+            if (!_count)
+            {
+                _count = GetComponentInChildren<TMP_Text>(true);
+            }
         }
 
         #endregion

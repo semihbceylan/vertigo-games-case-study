@@ -23,8 +23,14 @@ namespace Vertigo.WheelOfFortune.Tests
         {
             public string ResolveCurrencyId(string id)
             {
-                if (id == "coins") return "gold";
-                if (id == "gems") return "premium";
+                if (id == "coins")
+                {
+                    return "gold";
+                }
+                if (id == "gems")
+                {
+                    return "premium";
+                }
                 return null;
             }
         }

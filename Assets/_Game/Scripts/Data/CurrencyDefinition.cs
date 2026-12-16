@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace Vertigo.WheelOfFortune.Data
 {
-    /// <summary>A persistent currency. Adding a currency is a new asset, not a code change.</summary>
     [CreateAssetMenu(menuName = "Wheel of Fortune/Currency", fileName = "Currency_")]
     public sealed class CurrencyDefinition : ScriptableObject
     {

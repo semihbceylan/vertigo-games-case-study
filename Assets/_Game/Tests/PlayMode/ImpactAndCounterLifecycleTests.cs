@@ -24,8 +24,14 @@ namespace Vertigo.WheelOfFortune.Tests
             foreach (UnityEngine.Object candidate in Resources.FindObjectsOfTypeAll(type))
             {
                 var component = (Component)candidate;
-                if (component.gameObject.scene != SceneManager.GetActiveScene()) continue;
-                if (objectName == null || component.name == objectName) return component;
+                if (component.gameObject.scene != SceneManager.GetActiveScene())
+                {
+                    continue;
+                }
+                if (objectName == null || component.name == objectName)
+                {
+                    return component;
+                }
             }
             return null;
         }

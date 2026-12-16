@@ -11,8 +11,7 @@ namespace Vertigo.WheelOfFortune.Game
     }
 
     /// <summary>
-    /// Projects the session's state-object capabilities into HUD widgets whenever the session
-    /// publishes <see cref="SessionChanged"/>. It never changes session flow.
+    /// Updates the HUD from the session's capabilities on each <see cref="SessionChanged"/>.
     /// </summary>
     public sealed class SessionHudPresenter : ISessionHudPresenter
     {

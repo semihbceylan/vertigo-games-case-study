@@ -11,10 +11,8 @@ namespace Vertigo.WheelOfFortune.Core
     }
 
     /// <summary>
-    /// Instance-scoped synchronous notifications. Publication uses the current immutable
-    /// multicast delegate, so subscription changes apply to the next publication.
-    /// Handlers execute in registration order; exceptions propagate to the publisher.
-    /// Intended for the Unity main thread, not concurrent access.
+    /// Session-scoped synchronous event bus for the Unity main thread. Handlers run
+    /// in registration order; subscription changes apply from the next publish.
     /// </summary>
     public sealed class EventBus : IEventBus
     {

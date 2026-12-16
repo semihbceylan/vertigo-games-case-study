@@ -3,10 +3,7 @@ using Vertigo.WheelOfFortune.Core;
 
 namespace Vertigo.WheelOfFortune.Data
 {
-    /// <summary>
-    /// Editor-configurable description of a single reward that can appear on a wheel slice.
-    /// The ID identifies content only; behaviour comes from the explicit fields below.
-    /// </summary>
+    /// <summary>A reward that can appear on a wheel slice. The ID identifies content only.</summary>
     [CreateAssetMenu(menuName = "Wheel of Fortune/Reward", fileName = "Reward_")]
     public sealed class RewardDefinition : ScriptableObject
     {

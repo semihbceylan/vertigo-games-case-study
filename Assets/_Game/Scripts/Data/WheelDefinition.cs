@@ -25,8 +25,7 @@ namespace Vertigo.WheelOfFortune.Data
     }
 
     /// <summary>
-    /// Wheel tier art and slice content. Bomb placement is decided in code by the wheel builder,
-    /// never by authored slice flags. Layout lives on the scene's WheelLayout.
+    /// Wheel tier art and slice content. Bombs are placed by the wheel builder, never authored here.
     /// </summary>
     [CreateAssetMenu(menuName = "Wheel of Fortune/Wheel", fileName = "Wheel_")]
     public sealed class WheelDefinition : ScriptableObject

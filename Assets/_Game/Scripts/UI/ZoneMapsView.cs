@@ -8,8 +8,7 @@ using Vertigo.WheelOfFortune.Data;
 namespace Vertigo.WheelOfFortune.UI
 {
     /// <summary>
-    /// Authored map entries display the next zone resolved to their configured rule, with the
-    /// rule's map icon beside it.
+    /// Side zone maps: each shows the next zone of its configured rule, with the rule's icon.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ZoneMapsView : MonoBehaviour

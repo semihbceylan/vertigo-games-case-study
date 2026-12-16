@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Vertigo.WheelOfFortune.Data
 {
-    /// <summary>A weighted reward entry inside a <see cref="RewardPool"/>.</summary>
     [Serializable]
     public struct RewardPoolItem
     {
@@ -11,10 +10,7 @@ namespace Vertigo.WheelOfFortune.Data
         [Min(0f)] public float Weight;
     }
 
-    /// <summary>
-    /// Editor-configurable weighted reward pool. Weights control how often each reward is
-    /// selected when a wheel is built.
-    /// </summary>
+    /// <summary>Weighted rewards a wheel draws its slices from.</summary>
     [CreateAssetMenu(menuName = "Wheel of Fortune/Reward Pool", fileName = "Pool_")]
     public sealed class RewardPool : ScriptableObject
     {

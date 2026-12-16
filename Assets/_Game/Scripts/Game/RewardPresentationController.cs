@@ -14,7 +14,7 @@ namespace Vertigo.WheelOfFortune.Game
         void Cancel();
     }
 
-    /// <summary>Owns showcase dismissal and reward flights, never session progression.</summary>
+    /// <summary>Plays reward showcases and reward flights.</summary>
     public sealed class RewardPresentationController : MonoBehaviour, IRewardPresentation
     {
         #region Serialized References
@@ -121,8 +121,14 @@ namespace Vertigo.WheelOfFortune.Game
 
         private void OnValidate()
         {
-            if (!_showcaseView) _showcaseView = GetComponentInChildren<JackpotShowcaseView>(true);
-            if (!_rewardFlyView) _rewardFlyView = GetComponentInChildren<RewardFlyAnimator>(true);
+            if (!_showcaseView)
+            {
+                _showcaseView = GetComponentInChildren<JackpotShowcaseView>(true);
+            }
+            if (!_rewardFlyView)
+            {
+                _rewardFlyView = GetComponentInChildren<RewardFlyAnimator>(true);
+            }
             if (!_showcaseView || !_rewardsListView || !_rewardFlyView || !_wheelLayout)
             {
                 Debug.LogError("Reward presentation requires serialized showcase, rewards list, fly animator and wheel layout references.", this);

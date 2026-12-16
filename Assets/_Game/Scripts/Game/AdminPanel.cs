@@ -9,9 +9,7 @@ using Vertigo.WheelOfFortune.UI;
 namespace Vertigo.WheelOfFortune.Game
 {
     /// <summary>
-    /// Hidden debug panel for the editor and development builds; it deactivates itself in release
-    /// builds. Opens after quick taps on an invisible corner button. Hosts the admin command groups
-    /// and the status readout; every command goes through the public session and wallet APIs.
+    /// Debug panel for the editor and development builds, opened by quick taps on a hidden corner button.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class AdminPanel : MonoBehaviour

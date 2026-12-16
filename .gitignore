@@ -121,3 +121,6 @@ InitTestScene*.unity*
 
 # Local package tool settings
 /ProjectSettings/Packages/com.unity.ai.assistant/
+
+# Local coding-agent notes
+/AGENTS.md

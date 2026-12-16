@@ -4,10 +4,7 @@ using Vertigo.WheelOfFortune.Core;
 
 namespace Vertigo.WheelOfFortune.Data
 {
-    /// <summary>
-    /// Bridges the ScriptableObject configuration to the pure gameplay core by producing a
-    /// <see cref="ZoneWheel"/> for a given zone. Keeps <see cref="GameSession"/> framework-free.
-    /// </summary>
+    /// <summary>Builds a zone's <see cref="ZoneWheel"/> from the ScriptableObject configuration.</summary>
     public sealed class WheelTierFactory : IZoneWheelFactory
     {
         #region Configuration
@@ -19,7 +16,7 @@ namespace Vertigo.WheelOfFortune.Data
 
         private readonly ZoneConfiguration _zones;
         private readonly ZoneWheelBuilder _builder = new ZoneWheelBuilder();
-        /// <summary>Reused for every wheel; the builder only reads it while building, so no per-zone list is allocated.</summary>
+        /// <summary>Reused for every wheel so no list is allocated per zone.</summary>
         private readonly List<RewardPoolEntry> _pool = new List<RewardPoolEntry>();
 
         public WheelTierFactory(ZoneConfiguration zones)

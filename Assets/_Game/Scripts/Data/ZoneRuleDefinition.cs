@@ -4,8 +4,7 @@ using Vertigo.WheelOfFortune.Core;
 namespace Vertigo.WheelOfFortune.Data
 {
     /// <summary>
-    /// One zone type: which zones it matches, its priority, wheel, bomb and leave policy, and the
-    /// zone-strip visuals. Gameplay and UI both resolve zones through these assets.
+    /// One zone type: matched zones, priority, wheel, bomb and leave policy, and zone-strip visuals.
     /// </summary>
     [CreateAssetMenu(menuName = "Wheel of Fortune/Zone Rule", fileName = "ZoneRule_")]
     public sealed class ZoneRuleDefinition : ScriptableObject
